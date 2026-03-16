@@ -1,0 +1,1469 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="description" content="Think Pixel Help Center — Guides, tutorials and answers to common questions." />
+    <title>Help Center — Think Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+    <style>
+        :root {
+            --h: "Inter Tight", -apple-system, sans-serif;
+            --b: "Inter", -apple-system, sans-serif;
+            --bg: #fff;
+            --s: #f5f5f7;
+            --t1: #1d1d1f;
+            --t2: #6e6e73;
+            --t3: #aeaeb2;
+            --brd: #e5e5ea;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--b);
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--h);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            padding: 0 5vw;
+            margin: 0 auto;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .nav {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .nav.scrolled .nav__inner {
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(32px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .1);
+        }
+
+        .nav__inner {
+            pointer-events: auto;
+            max-width: calc(1280px - 10vw);
+            width: calc(100% - 10vw);
+            padding: 0 16px;
+            height: 64px;
+            background: rgba(255, 255, 255, .5);
+            backdrop-filter: blur(20px);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            transition: all .3s var(--ease);
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            flex-shrink: 0;
+        }
+
+        .nav__logo-mark {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--t2);
+            transition: color .2s;
+        }
+
+        .nav__links a:hover {
+            color: var(--t1);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: #000;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: all .3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav__hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--t1);
+            border-radius: 2px;
+        }
+
+        .nav__mobile {
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(.98);
+            transform-origin: top;
+            transition: all .4s var(--ease);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 12px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, .1);
+            padding: 32px 24px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav__mobile.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .nav__mobile a {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--brd);
+        }
+
+        .nav__mobile a:last-child {
+            border: none;
+        }
+
+        @media(max-width:900px) {
+
+            .nav__links,
+            .btn-nav--desktop {
+                display: none;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+        }
+
+        /* HERO — dark purple search-focused */
+        .hero {
+            background: linear-gradient(160deg, #0f0a1a 0%, #1a0f2e 60%, #0a1020 100%);
+            padding: 160px 0 100px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -60%);
+            width: 700px;
+            height: 700px;
+            background: radial-gradient(circle, rgba(123, 47, 190, .2) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero__eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, .5);
+            font-weight: 500;
+            margin-bottom: 28px;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 88px);
+            font-weight: 800;
+            letter-spacing: -.05em;
+            color: #fff;
+            margin-bottom: 16px;
+            line-height: .95;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__sub {
+            font-size: 17px;
+            color: rgba(255, 255, 255, .45);
+            margin-bottom: 48px;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Search bar */
+        .search-bar {
+            max-width: 640px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .search-inner {
+            display: flex;
+            background: rgba(255, 255, 255, .07);
+            border: 1px solid rgba(255, 255, 255, .12);
+            border-radius: 20px;
+            align-items: center;
+            padding: 6px 6px 6px 24px;
+            transition: all .3s var(--ease);
+        }
+
+        .search-inner:focus-within {
+            background: rgba(255, 255, 255, .1);
+            border-color: rgba(255, 255, 255, .25);
+            box-shadow: 0 0 0 4px rgba(123, 47, 190, .2);
+        }
+
+        .search-inner .material-symbols-outlined {
+            color: rgba(255, 255, 255, .3);
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .search-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 17px;
+            padding: 14px 16px;
+            outline: none;
+            font-family: var(--b);
+        }
+
+        .search-input::placeholder {
+            color: rgba(255, 255, 255, .3);
+        }
+
+        .search-btn {
+            padding: 12px 24px;
+            background: #fff;
+            color: #000;
+            border-radius: 14px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: var(--h);
+            cursor: pointer;
+            border: none;
+            flex-shrink: 0;
+            transition: all .3s;
+        }
+
+        .search-btn:hover {
+            background: #f0f0f2;
+        }
+
+        .search-hints {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-top: 16px;
+            flex-wrap: wrap;
+        }
+
+        .hint {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 6px 14px;
+            background: rgba(255, 255, 255, .06);
+            border: 1px solid rgba(255, 255, 255, .1);
+            border-radius: 999px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, .5);
+            cursor: pointer;
+            transition: all .2s;
+        }
+
+        .hint:hover {
+            background: rgba(255, 255, 255, .1);
+            color: rgba(255, 255, 255, .8);
+        }
+
+        /* Stats strip */
+        .stats-strip {
+            display: flex;
+            justify-content: center;
+            gap: 48px;
+            margin-top: 64px;
+            flex-wrap: wrap;
+        }
+
+        .stat {
+            text-align: center;
+        }
+
+        .stat-num {
+            font-family: var(--h);
+            font-size: 32px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: -.04em;
+        }
+
+        .stat-label {
+            font-size: 13px;
+            color: rgba(255, 255, 255, .35);
+            margin-top: 4px;
+        }
+
+        /* CATEGORIES */
+        .categories {
+            padding: 100px 0;
+        }
+
+        .cat-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .cat-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:540px) {
+            .cat-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cat-card {
+            padding: 32px;
+            border-radius: 24px;
+            border: 1px solid var(--brd);
+            background: #fff;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            transition: all .35s var(--ease);
+            cursor: default;
+        }
+
+        .cat-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, .08);
+            border-color: var(--t1);
+        }
+
+        .cat-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .cat-icon .material-symbols-outlined {
+            font-size: 28px;
+        }
+
+        .cat-name {
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+        }
+
+        .cat-count {
+            font-size: 13px;
+            color: var(--t2);
+        }
+
+        .cat-articles {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-top: 4px;
+        }
+
+        .cat-articles li a {
+            font-size: 14px;
+            color: var(--t2);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            transition: color .2s;
+        }
+
+        .cat-articles li a:hover {
+            color: var(--t1);
+        }
+
+        .cat-articles li a::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: var(--t3);
+            flex-shrink: 0;
+        }
+
+        /* FEATURED ARTICLES */
+        .featured {
+            padding: 0 0 100px;
+        }
+
+        .article-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .article-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:540px) {
+            .article-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .article-card {
+            background: var(--s);
+            border-radius: 20px;
+            padding: 28px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            transition: all .3s var(--ease);
+        }
+
+        .article-card:hover {
+            background: #fff;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, .08);
+        }
+
+        .art-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 12px;
+            border-radius: 999px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: .05em;
+            text-transform: uppercase;
+            width: fit-content;
+        }
+
+        .art-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            line-height: 1.4;
+        }
+
+        .art-excerpt {
+            font-size: 13px;
+            color: var(--t2);
+            line-height: 1.6;
+        }
+
+        .art-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .art-read {
+            font-size: 12px;
+            color: var(--t3);
+        }
+
+        /* FAQ ACCORDION */
+        .faq {
+            padding: 100px 0;
+            background: var(--s);
+        }
+
+        .faq-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-item {
+            background: #fff;
+            border-radius: 0;
+            overflow: hidden;
+            transition: all .3s var(--ease);
+        }
+
+        .faq-item:first-child {
+            border-radius: 20px 20px 0 0;
+        }
+
+        .faq-item:last-child {
+            border-radius: 0 0 20px 20px;
+        }
+
+        .faq-q {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 24px 28px;
+            cursor: pointer;
+            font-size: 16px;
+            font-weight: 600;
+            gap: 16px;
+            user-select: none;
+        }
+
+        .faq-q .material-symbols-outlined {
+            font-size: 20px;
+            color: var(--t3);
+            transition: transform .3s var(--ease);
+            flex-shrink: 0;
+        }
+
+        .faq-item.open .faq-q .material-symbols-outlined {
+            transform: rotate(180deg);
+            color: var(--t1);
+        }
+
+        .faq-a {
+            max-height: 0;
+            overflow: hidden;
+            transition: max-height .4s var(--ease), padding .3s;
+        }
+
+        .faq-a-inner {
+            padding: 0 28px 24px;
+            font-size: 15px;
+            color: var(--t2);
+            line-height: 1.8;
+        }
+
+        .faq-item.open .faq-a {
+            max-height: 300px;
+        }
+
+        /* CTA */
+        .cta-bar {
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        .cta-inner {
+            background: var(--t1);
+            border-radius: 32px;
+            padding: 80px 48px;
+        }
+
+        .cta-inner h2 {
+            font-size: clamp(32px, 4vw, 52px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            color: #fff;
+            margin-bottom: 16px;
+        }
+
+        .cta-inner p {
+            font-size: 17px;
+            color: rgba(255, 255, 255, .45);
+            margin-bottom: 40px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn-w {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: #fff;
+            color: #000;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all .3s;
+        }
+
+        .btn-w:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(255, 255, 255, .2);
+        }
+
+        .btn-gw {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: transparent;
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .2);
+            transition: all .3s;
+        }
+
+        .btn-gw:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        .footer-wrapper {
+            background: var(--bg);
+            padding: 40px 40px 0;
+            overflow: hidden;
+        }
+
+        @media(max-width:768px) {
+            .footer-wrapper {
+                padding: 24px 16px 0;
+            }
+        }
+
+        .custom-footer {
+            background: #111;
+            color: #fff;
+            border-radius: 40px;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 80px 80px 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        @media(max-width:768px) {
+            .custom-footer {
+                padding: 40px 20px;
+                border-top-right-radius: 40px;
+                overflow: hidden;
+            }
+        }
+
+        .footer-pill-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 0 0 24px 24px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            z-index: 2;
+        }
+
+        @media(max-width:768px) {
+            .footer-pill-tr {
+                position: static;
+                padding: 0;
+                background: transparent;
+                margin-bottom: 32px;
+            }
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            background: var(--bg);
+        }
+
+        @media(max-width:768px) {
+            .footer-socials {
+                background: transparent;
+            }
+        }
+
+        .curve-tr-left,
+        .curve-tr-bottom {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        @media(max-width:768px) {
+
+            .curve-tr-left,
+            .curve-tr-bottom {
+                display: none;
+            }
+        }
+
+        .curve-tr-left {
+            top: 0;
+            left: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-tr-bottom {
+            right: 0;
+            bottom: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .footer-pill-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--bg);
+            padding: 24px 24px 0 0;
+            border-top-right-radius: 40px;
+            z-index: 2;
+        }
+
+        @media(max-width:1024px) {
+            .footer-pill-bl {
+                position: static;
+                margin-top: 40px;
+                padding: 0;
+                background: transparent;
+            }
+
+            .curve-bl-top,
+            .curve-bl-right {
+                display: none;
+            }
+        }
+
+        .curve-bl-top,
+        .curve-bl-right {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        .curve-bl-top {
+            left: 0;
+            top: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-bl-right {
+            bottom: 0;
+            right: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .si {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .si:hover {
+            transform: translateY(-4px);
+            background: #333;
+        }
+
+        .cp {
+            color: #666;
+            font-size: 14px;
+            border: 1px solid #eaeaea;
+            padding: 16px 24px;
+            border-radius: 99px;
+            display: inline-block;
+        }
+
+        .cfg {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        @media(max-width:1024px) {
+            .cfg {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        .cfl {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .cft {
+            font-family: var(--h);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            color: #fff;
+        }
+
+        .cfig {
+            display: flex;
+            background: #1e1e1e;
+            border-radius: 99px;
+            padding: 6px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .cfig .material-symbols-outlined {
+            padding-left: 16px;
+            color: #666;
+            font-size: 20px;
+        }
+
+        .cfinput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            font-family: var(--b);
+        }
+
+        .cfinput::placeholder {
+            color: #666;
+        }
+
+        .cfsub {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 99px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--b);
+        }
+
+        .cfr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 16px;
+        }
+
+        @media(max-width:768px) {
+            .cfr {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .cfr {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cfct {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cfli {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cfli li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cfli li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .cfli li a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color .2s;
+        }
+
+        .cfli li a:hover {
+            color: #fff;
+        }
+
+        .cfb {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-left: 360px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding-top: 40px;
+        }
+
+        @media(max-width:1024px) {
+            .cfb {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 0;
+                gap: 24px;
+            }
+        }
+
+        .cfbrand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cfbrandl {
+            font-family: var(--h);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cfbrandd {
+            font-size: 14px;
+            color: #999;
+            max-width: 260px;
+            line-height: 1.5;
+        }
+
+        .cfleg {
+            display: flex;
+            gap: 20px;
+        }
+
+        .cfleg a {
+            color: #999;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .cfleg a:hover {
+            color: #fff;
+        }
+
+        .stag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .stag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--t3);
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s var(--ease), transform .6s var(--ease);
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">
+                <div class="nav__logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 4V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M6 4C12 4 17 6 17 10C17 14 12 16 6 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="10" y="8.5" width="4" height="3" fill="currentColor" fill-opacity="0.9"/>
+</svg></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em;">ThinkPixel</span>
+        </div></a>
+        <ul class="nav__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:8px;"><a href="contact.html"
+                class="btn-nav btn-nav--desktop">Hire Us</a><button class="nav__hamburger" id="hamburger"
+                aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+        <div class="nav__mobile" id="mobileMenu"><a href="index.html">Home</a><a href="services.html">Services</a><a
+                href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html" class="btn-nav">Hire
+                Us</a></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container" style="position:relative;z-index:1;">
+            <div class="hero__eyebrow"><span class="material-symbols-outlined" style="font-size:16px;">menu_book</span>
+                Help Center</div>
+            <h1>How Can We<br>Help You?</h1>
+            <p class="hero__sub">Search our library of 120+ guides, tutorials and answers.</p>
+            <div class="search-bar">
+                <div class="search-inner">
+                    <span class="material-symbols-outlined">search</span>
+                    <input type="text" class="search-input" id="searchInput" placeholder="Search for articles…"
+                        oninput="filterArticles(this.value)">
+                    <button class="search-btn">Search</button>
+                </div>
+                <div class="search-hints">
+                    <span class="hint"
+                        onclick="document.getElementById('searchInput').value='onboarding';filterArticles('onboarding')"><span
+                            class="material-symbols-outlined" style="font-size:14px;">trending_up</span>
+                        Onboarding</span>
+                    <span class="hint"
+                        onclick="document.getElementById('searchInput').value='billing';filterArticles('billing')">Billing</span>
+                    <span class="hint"
+                        onclick="document.getElementById('searchInput').value='design';filterArticles('design')">Design
+                        files</span>
+                    <span class="hint"
+                        onclick="document.getElementById('searchInput').value='domain';filterArticles('domain')">Domain
+                        setup</span>
+                </div>
+            </div>
+            <div class="stats-strip">
+                <div class="stat">
+                    <div class="stat-num">120+</div>
+                    <div class="stat-label">Articles</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">98%</div>
+                    <div class="stat-label">Issues resolved</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">&lt;2 min</div>
+                    <div class="stat-label">Avg. read time</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="categories">
+        <div class="container">
+            <div style="margin-bottom:56px;" data-reveal>
+                <div class="stag">Browse by Topic</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">
+                    Everything You Need</h2>
+            </div>
+            <div class="cat-grid" id="catGrid">
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(123,47,190,.08);"><span
+                            class="material-symbols-outlined" style="color:#7B2FBE;">rocket_launch</span></div>
+                    <div class="cat-name">Getting Started</div>
+                    <div class="cat-count">18 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">How your project portal works</a></li>
+                        <li><a href="#">Setting up your brand kit</a></li>
+                        <li><a href="#">Your first design review</a></li>
+                        <li><a href="#">Communicating with your team</a></li>
+                    </ul>
+                </div>
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(59,130,246,.08);"><span
+                            class="material-symbols-outlined" style="color:#3b82f6;">payments</span></div>
+                    <div class="cat-name">Billing & Invoices</div>
+                    <div class="cat-count">12 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">Understanding your invoice</a></li>
+                        <li><a href="#">Payment methods accepted</a></li>
+                        <li><a href="#">Requesting a refund</a></li>
+                        <li><a href="#">Updating billing details</a></li>
+                    </ul>
+                </div>
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(249,115,22,.08);"><span
+                            class="material-symbols-outlined" style="color:#f97316;">palette</span></div>
+                    <div class="cat-name">Design & Revisions</div>
+                    <div class="cat-count">24 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">How to give great design feedback</a></li>
+                        <li><a href="#">Requesting a revision round</a></li>
+                        <li><a href="#">Exporting your Figma files</a></li>
+                        <li><a href="#">Accessing design assets</a></li>
+                    </ul>
+                </div>
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(20,184,166,.08);"><span
+                            class="material-symbols-outlined" style="color:#14b8a6;">code</span></div>
+                    <div class="cat-name">Development & Launch</div>
+                    <div class="cat-count">20 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">Connecting your domain</a></li>
+                        <li><a href="#">How deployment works</a></li>
+                        <li><a href="#">Post-launch checklist</a></li>
+                        <li><a href="#">CMS training guide</a></li>
+                    </ul>
+                </div>
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(234,179,8,.08);"><span
+                            class="material-symbols-outlined" style="color:#eab308;">account_circle</span></div>
+                    <div class="cat-name">Account & Access</div>
+                    <div class="cat-count">10 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">Inviting team members</a></li>
+                        <li><a href="#">Changing your password</a></li>
+                        <li><a href="#">Two-factor authentication</a></li>
+                        <li><a href="#">Managing permissions</a></li>
+                    </ul>
+                </div>
+                <div class="cat-card" data-reveal>
+                    <div class="cat-icon" style="background:rgba(239,68,68,.08);"><span
+                            class="material-symbols-outlined" style="color:#ef4444;">bug_report</span></div>
+                    <div class="cat-name">Troubleshooting</div>
+                    <div class="cat-count">16 articles</div>
+                    <ul class="cat-articles">
+                        <li><a href="#">Site is down — what to do</a></li>
+                        <li><a href="#">Form not sending emails</a></li>
+                        <li><a href="#">Images not loading</a></li>
+                        <li><a href="#">How to report a bug</a></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="featured">
+        <div class="container">
+            <div style="margin-bottom:48px;" data-reveal>
+                <div class="stag">Most Read</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">
+                    Popular Articles</h2>
+            </div>
+            <div class="article-grid" id="articleGrid">
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(123,47,190,.08);color:#7B2FBE;">Getting Started</div>
+                    <div class="art-title">How to navigate your project portal</div>
+                    <div class="art-excerpt">A complete walkthrough of the client dashboard, where to find your files,
+                        track revisions, and communicate with your team.</div>
+                    <div class="art-meta"><span class="art-read">3 min read</span></div>
+                </div>
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(59,130,246,.08);color:#3b82f6;">Billing</div>
+                    <div class="art-title">Understanding your project invoice</div>
+                    <div class="art-excerpt">A breakdown of what each line item means, when invoices are issued, and how
+                        to request changes.</div>
+                    <div class="art-meta"><span class="art-read">2 min read</span></div>
+                </div>
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(249,115,22,.08);color:#f97316;">Design</div>
+                    <div class="art-title">How to give effective design feedback</div>
+                    <div class="art-excerpt">Tips and frameworks for communicating exactly what you want — so we can
+                        nail revisions faster and get to launch sooner.</div>
+                    <div class="art-meta"><span class="art-read">4 min read</span></div>
+                </div>
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(20,184,166,.08);color:#14b8a6;">Development</div>
+                    <div class="art-title">Connecting your domain to your new site</div>
+                    <div class="art-excerpt">Step-by-step guide for pointing your domain registrar's DNS records to your
+                        Think Pixel-hosted website.</div>
+                    <div class="art-meta"><span class="art-read">5 min read</span></div>
+                </div>
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(239,68,68,.08);color:#ef4444;">Troubleshooting</div>
+                    <div class="art-title">What to do if your site goes down</div>
+                    <div class="art-excerpt">A clear step-by-step action plan for when your live site becomes
+                        unavailable, including who to contact and what info to have ready.</div>
+                    <div class="art-meta"><span class="art-read">3 min read</span></div>
+                </div>
+                <div class="article-card" data-reveal>
+                    <div class="art-badge" style="background:rgba(234,179,8,.08);color:#ca8a04;">Account</div>
+                    <div class="art-title">Inviting team members to your project</div>
+                    <div class="art-excerpt">How to add collaborators, set their access level, and manage who can view
+                        or edit your project files and feedback.</div>
+                    <div class="art-meta"><span class="art-read">2 min read</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="faq">
+        <div class="container">
+            <div style="margin-bottom:56px;text-align:center;" data-reveal>
+                <div class="stag" style="justify-content:center;">FAQ</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">
+                    Frequently Asked Questions</h2>
+            </div>
+            <div class="faq-list" id="faqList">
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How long does a typical project take?<span
+                            class="material-symbols-outlined">expand_more</span></div>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">Most website projects take 3–6 weeks from kick-off to launch. Mobile
+                            apps typically run 8–16 weeks depending on complexity. We'll give you a specific timeline
+                            estimate after our discovery phase.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">How many revision rounds do I get?<span
+                            class="material-symbols-outlined">expand_more</span></div>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">Standard engagements include 2 unlimited revision rounds per design
+                            phase. Additional rounds can be added to your project. We find that clear feedback in round
+                            one usually means round two is a polish pass.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Do you offer post-launch support?<span
+                            class="material-symbols-outlined">expand_more</span></div>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">Yes — every project includes 30 days of complimentary post-launch
+                            support. After that, we offer monthly retainer packages for ongoing maintenance, updates,
+                            and monitoring.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Who owns the final files and code?<span
+                            class="material-symbols-outlined">expand_more</span></div>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">You do — entirely. Once the project is paid in full, all source files
+                            including Figma designs, code repositories, and assets are transferred to you with no
+                            strings attached.</div>
+                    </div>
+                </div>
+                <div class="faq-item">
+                    <div class="faq-q" onclick="toggleFaq(this)">Can I make changes after launch?<span
+                            class="material-symbols-outlined">expand_more</span></div>
+                    <div class="faq-a">
+                        <div class="faq-a-inner">Absolutely. If we built your site on a CMS like Webflow or Sanity, you
+                            can make content edits yourself. For structural or design changes, you can reach out through
+                            our client support portal and we'll scope it quickly.</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="cta-bar">
+        <div class="container">
+            <div class="cta-inner" data-reveal>
+                <h2>Still Need Help?</h2>
+                <p>Our support team is online and ready to help with anything not covered here.</p>
+                <div class="cta-btns"><a href="support-client.html" class="btn-w">Talk to Support <span
+                            class="material-symbols-outlined" style="font-size:18px;">chat_bubble</span></a><a
+                        href="support-feedback.html" class="btn-gw">Give Feedback</a></div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-wrapper">
+        <footer class="custom-footer">
+            <div class="footer-pill-tr">
+                <div class="footer-socials"><a href="#" class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">language</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">share</span></a><a href="#"
+                        class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">alternate_email</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">photo_camera</span></a></div>
+                <div class="curve-tr-left"></div>
+                <div class="curve-tr-bottom"></div>
+            </div>
+            <div class="cfg">
+                <div class="cfl">
+                    <div>
+                        <p style="font-size:22px;color:#ccc;font-weight:400;">Got a project? Need an Unfair Advantage?
+                        </p>
+                        <h2 class="cft">Crafting Since 2026</h2>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px;max-width:420px;">
+                        <h4 style="font-size:20px;font-weight:500;color:#fff;">Subscribe to our newsletter</h4>
+                        <p style="font-size:15px;color:#999;">Stay updated with the latest in design.</p>
+                        <form class="cfig" onsubmit="event.preventDefault();"><span
+                                class="material-symbols-outlined">mail</span><input type="email" class="cfinput"
+                                placeholder="enter your email" required><button type="submit"
+                                class="cfsub">Subscribe</button></form>
+                    </div>
+                </div>
+                <div class="cfr">
+                    <div>
+                        <h4 class="cfct">Company</h4>
+                        <ul class="cfli">
+                            <li><a href="about.html">Who we are</a></li>
+                            <li><a href="services.html">Our services</a></li>
+                            <li><a href="contact.html">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Services</h4>
+                        <ul class="cfli">
+                            <li><a href="service-web-design.html">Web Design</a></li>
+                            <li><a href="service-mobile-app.html">Mobile App</a></li>
+                            <li><a href="service-ai-product.html">AI Product</a></li>
+                            <li><a href="service-uiux.html">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Support</h4>
+                        <ul class="cfli">
+                            <li><a href="support-client.html">Client support</a></li>
+                            <li><a href="support-help.html">Help center</a></li>
+                            <li><a href="support-feedback.html">Feedback</a></li>
+                            <li><a href="support-status.html">System status</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="cfb">
+                <div class="cfbrand">
+                    <div class="cfbrandl"><span class="material-symbols-outlined"
+                            style="font-variation-settings:'FILL' 1;font-size:24px;">api</span>Think Pixel</div>
+                    <div class="cfbrandd">Gearing your company through an innovative digital strategy.</div>
+                </div>
+                <div class="cfleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Copyright</a></div>
+            </div>
+            <div class="footer-pill-bl">
+                <div class="cp">© 2026 ThinkPixel is Proudly Powered by the Web</div>
+                <div class="curve-bl-top"></div>
+                <div class="curve-bl-right"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+        const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+        hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.setAttribute('aria-expanded', o); });
+        mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } }); }, { threshold: .1 });
+        document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+        function toggleFaq(el) { const item = el.parentElement; const isOpen = item.classList.contains('open'); document.querySelectorAll('.faq-item').forEach(i => i.classList.remove('open')); if (!isOpen) item.classList.add('open'); }
+        function filterArticles(q) { const term = q.toLowerCase().trim(); document.querySelectorAll('.cat-card').forEach(c => { c.style.display = !term || c.textContent.toLowerCase().includes(term) ? '' : 'none'; }); document.querySelectorAll('.article-card').forEach(a => { a.style.display = !term || a.textContent.toLowerCase().includes(term) ? '' : 'none'; }); }
+    </script>
+</body>
+
+</html>

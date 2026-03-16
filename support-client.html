@@ -1,0 +1,1567 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="description" content="Think Pixel Client Support — Dedicated support for every client." />
+    <title>Client Support — Think Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+    <style>
+        :root {
+            --h: "Inter Tight", -apple-system, sans-serif;
+            --b: "Inter", -apple-system, sans-serif;
+            --bg: #fff;
+            --s: #f5f5f7;
+            --t1: #1d1d1f;
+            --t2: #6e6e73;
+            --t3: #aeaeb2;
+            --brd: #e5e5ea;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--b);
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--h);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            padding: 0 5vw;
+            margin: 0 auto;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .nav {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .nav.scrolled .nav__inner {
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(32px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .1);
+        }
+
+        .nav__inner {
+            pointer-events: auto;
+            max-width: calc(1280px - 10vw);
+            width: calc(100% - 10vw);
+            padding: 0 16px;
+            height: 64px;
+            background: rgba(255, 255, 255, .5);
+            backdrop-filter: blur(20px);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            transition: all .3s var(--ease);
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            flex-shrink: 0;
+        }
+
+        .nav__logo-mark {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--t2);
+            transition: color .2s;
+        }
+
+        .nav__links a:hover {
+            color: var(--t1);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: #000;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: all .3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .25);
+        }
+
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav__hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--t1);
+            border-radius: 2px;
+        }
+
+        .nav__mobile {
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(.98);
+            transform-origin: top;
+            transition: all .4s var(--ease);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 12px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, .1);
+            padding: 32px 24px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav__mobile.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .nav__mobile a {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--brd);
+        }
+
+        .nav__mobile a:last-child {
+            border: none;
+        }
+
+        @media(max-width:900px) {
+
+            .nav__links,
+            .btn-nav--desktop {
+                display: none;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 160px 0 100px;
+            background: var(--bg);
+        }
+
+        .hero-inner {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        @media(max-width:900px) {
+            .hero-inner {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .hero__kicker {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--s);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--t2);
+            margin-bottom: 24px;
+            border: 1px solid var(--brd);
+        }
+
+        .kicker-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 3px rgba(34, 197, 94, .2);
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 88px);
+            font-weight: 800;
+            letter-spacing: -.05em;
+            line-height: .95;
+            margin-bottom: 20px;
+        }
+
+        .hero h1 em {
+            font-style: normal;
+            color: var(--t3);
+        }
+
+        .hero__sub {
+            font-size: 17px;
+            color: var(--t2);
+            line-height: 1.8;
+            margin-bottom: 40px;
+            max-width: 440px;
+        }
+
+        .hero__btns {
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: #000;
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all .3s var(--ease);
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--s);
+            color: var(--t1);
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid var(--brd);
+            transition: all .3s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--t1);
+        }
+
+        /* Chat Widget Preview */
+        .chat-preview {
+            background: #1d1d1f;
+            border-radius: 28px;
+            padding: 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 400px;
+        }
+
+        .chat-header {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            border-bottom: 1px solid rgba(255, 255, 255, .08);
+            padding-bottom: 16px;
+        }
+
+        .chat-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #7B2FBE, #3b82f6);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #fff;
+            font-weight: 800;
+            font-size: 16px;
+        }
+
+        .chat-agent-name {
+            font-size: 15px;
+            font-weight: 700;
+            color: #fff;
+        }
+
+        .chat-status {
+            font-size: 12px;
+            color: #22c55e;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .chat-status::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            background: #22c55e;
+            border-radius: 50%;
+        }
+
+        .chat-msgs {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .msg {
+            padding: 12px 16px;
+            border-radius: 16px;
+            font-size: 14px;
+            line-height: 1.5;
+            max-width: 80%;
+        }
+
+        .msg-agent {
+            background: rgba(255, 255, 255, .07);
+            color: rgba(255, 255, 255, .8);
+            align-self: flex-start;
+            border-radius: 4px 16px 16px 16px;
+        }
+
+        .msg-user {
+            background: #fff;
+            color: var(--t1);
+            align-self: flex-end;
+            border-radius: 16px 4px 16px 16px;
+        }
+
+        .chat-input-row {
+            display: flex;
+            background: rgba(255, 255, 255, .06);
+            border-radius: 999px;
+            padding: 10px 10px 10px 20px;
+            align-items: center;
+            gap: 8px;
+            border: 1px solid rgba(255, 255, 255, .08);
+        }
+
+        .chat-input-text {
+            flex: 1;
+            font-size: 14px;
+            color: rgba(255, 255, 255, .4);
+        }
+
+        .chat-send {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .chat-send .material-symbols-outlined {
+            font-size: 18px;
+            color: #000;
+        }
+
+        .stag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .stag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--t3);
+        }
+
+        /* CHANNELS */
+        .channels {
+            padding: 100px 0;
+            background: var(--s);
+        }
+
+        .ch-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .ch-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:560px) {
+            .ch-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .ch-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            border: 1px solid var(--brd);
+            transition: all .35s var(--ease);
+        }
+
+        .ch-card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 20px 48px rgba(0, 0, 0, .08);
+            border-color: var(--t1);
+        }
+
+        .ch-card.dark {
+            background: var(--t1);
+            border-color: transparent;
+            color: #fff;
+        }
+
+        .ch-icon {
+            width: 52px;
+            height: 52px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .ch-icon .material-symbols-outlined {
+            font-size: 26px;
+        }
+
+        .ch-title {
+            font-size: 18px;
+            font-weight: 700;
+        }
+
+        .ch-desc {
+            font-size: 14px;
+            color: var(--t2);
+            line-height: 1.7;
+        }
+
+        .ch-card.dark .ch-desc {
+            color: rgba(255, 255, 255, .5);
+        }
+
+        .ch-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 600;
+            width: fit-content;
+        }
+
+        /* PRIORITY TABLE */
+        .prio {
+            padding: 100px 0;
+        }
+
+        .prio-rows {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-radius: 24px;
+            overflow: hidden;
+            border: 1px solid var(--brd);
+        }
+
+        .prio-row {
+            display: grid;
+            grid-template-columns: 48px 180px 1fr 100px;
+            gap: 24px;
+            align-items: center;
+            padding: 24px 32px;
+            background: #fff;
+            transition: background .2s;
+        }
+
+        .prio-row:hover {
+            background: var(--s);
+        }
+
+        @media(max-width:768px) {
+            .prio-row {
+                grid-template-columns: 48px 1fr;
+                row-gap: 4px;
+            }
+
+            .prio-row .prio-desc,
+            .prio-row .prio-time {
+                grid-column: 2;
+            }
+        }
+
+        .prio-badge {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 800;
+            font-family: var(--h);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .prio-label {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .prio-desc {
+            font-size: 13px;
+            color: var(--t2);
+        }
+
+        .prio-time {
+            font-size: 14px;
+            font-weight: 700;
+            text-align: right;
+        }
+
+        /* TEAM */
+        .team {
+            padding: 100px 0;
+            background: var(--s);
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .team-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .team-card {
+            background: #fff;
+            border-radius: 20px;
+            padding: 28px;
+            text-align: center;
+            border: 1px solid var(--brd);
+            transition: all .3s var(--ease);
+        }
+
+        .team-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 18px 44px rgba(0, 0, 0, .08);
+        }
+
+        .t-avatar {
+            width: 72px;
+            height: 72px;
+            border-radius: 50%;
+            margin: 0 auto 14px;
+            font-size: 26px;
+            font-weight: 800;
+            font-family: var(--h);
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .t-name {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .t-role {
+            font-size: 13px;
+            color: var(--t2);
+            margin-top: 2px;
+        }
+
+        .t-online {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            margin-top: 10px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #22c55e;
+        }
+
+        .t-online::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        /* FORM */
+        .form-section {
+            padding: 100px 0;
+        }
+
+        .form-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: start;
+        }
+
+        @media(max-width:900px) {
+            .form-grid {
+                grid-template-columns: 1fr;
+                gap: 48px;
+            }
+        }
+
+        .form-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 28px;
+        }
+
+        .meta-item {
+            display: flex;
+            gap: 16px;
+        }
+
+        .meta-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: 12px;
+            background: var(--s);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .meta-icon .material-symbols-outlined {
+            font-size: 22px;
+        }
+
+        .meta-label {
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .06em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .meta-val {
+            font-size: 15px;
+            font-weight: 600;
+            margin-top: 2px;
+        }
+
+        .sform {
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+        }
+
+        .form-row2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 14px;
+        }
+
+        @media(max-width:540px) {
+            .form-row2 {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .fg {
+            display: flex;
+            flex-direction: column;
+            gap: 6px;
+        }
+
+        .fl {
+            font-size: 13px;
+            font-weight: 600;
+        }
+
+        .fi,
+        .fsel,
+        .fta {
+            width: 100%;
+            padding: 13px 16px;
+            border-radius: 14px;
+            border: 1.5px solid var(--brd);
+            font-family: var(--b);
+            font-size: 15px;
+            color: var(--t1);
+            background: #fff;
+            outline: none;
+            transition: border-color .2s, box-shadow .2s;
+            appearance: none;
+        }
+
+        .fi:focus,
+        .fsel:focus,
+        .fta:focus {
+            border-color: var(--t1);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, .05);
+        }
+
+        .fta {
+            min-height: 130px;
+            resize: vertical;
+        }
+
+        .fsub {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            padding: 15px 30px;
+            background: #000;
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            font-family: var(--h);
+            cursor: pointer;
+            border: none;
+            transition: all .3s var(--ease);
+        }
+
+        .fsub:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+        }
+
+        /* FOOTER */
+        .footer-wrapper {
+            background: var(--bg);
+            padding: 40px 40px 0;
+            overflow: hidden;
+        }
+
+        @media(max-width:768px) {
+            .footer-wrapper {
+                padding: 24px 16px 0;
+            }
+        }
+
+        .custom-footer {
+            background: #111;
+            color: #fff;
+            border-radius: 40px;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 80px 80px 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        @media(max-width:768px) {
+            .custom-footer {
+                padding: 40px 20px;
+                border-top-right-radius: 40px;
+                overflow: hidden;
+            }
+        }
+
+        .footer-pill-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 0 0 24px 24px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            z-index: 2;
+        }
+
+        @media(max-width:768px) {
+            .footer-pill-tr {
+                position: static;
+                padding: 0;
+                background: transparent;
+                margin-bottom: 32px;
+            }
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            background: var(--bg);
+        }
+
+        @media(max-width:768px) {
+            .footer-socials {
+                background: transparent;
+            }
+        }
+
+        .curve-tr-left,
+        .curve-tr-bottom {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        @media(max-width:768px) {
+
+            .curve-tr-left,
+            .curve-tr-bottom {
+                display: none;
+            }
+        }
+
+        .curve-tr-left {
+            top: 0;
+            left: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-tr-bottom {
+            right: 0;
+            bottom: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .footer-pill-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--bg);
+            padding: 24px 24px 0 0;
+            border-top-right-radius: 40px;
+            z-index: 2;
+        }
+
+        @media(max-width:1024px) {
+            .footer-pill-bl {
+                position: static;
+                margin-top: 40px;
+                padding: 0;
+                background: transparent;
+            }
+
+            .curve-bl-top,
+            .curve-bl-right {
+                display: none;
+            }
+        }
+
+        .curve-bl-top,
+        .curve-bl-right {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        .curve-bl-top {
+            left: 0;
+            top: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-bl-right {
+            bottom: 0;
+            right: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .si {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .si:hover {
+            transform: translateY(-4px);
+            background: #333;
+        }
+
+        .cp {
+            color: #666;
+            font-size: 14px;
+            border: 1px solid #eaeaea;
+            padding: 16px 24px;
+            border-radius: 99px;
+            display: inline-block;
+        }
+
+        .cfg {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        @media(max-width:1024px) {
+            .cfg {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        .cfl {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .cft {
+            font-family: var(--h);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            color: #fff;
+        }
+
+        .cfn {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            max-width: 420px;
+        }
+
+        .cfig {
+            display: flex;
+            background: #1e1e1e;
+            border-radius: 99px;
+            padding: 6px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .cfig .material-symbols-outlined {
+            padding-left: 16px;
+            color: #666;
+            font-size: 20px;
+        }
+
+        .cfinput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            font-family: var(--b);
+        }
+
+        .cfinput::placeholder {
+            color: #666;
+        }
+
+        .cfsub {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 99px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--b);
+        }
+
+        .cfr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 16px;
+        }
+
+        @media(max-width:768px) {
+            .cfr {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .cfr {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cfct {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cfli {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cfli li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cfli li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .cfli li a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color .2s;
+        }
+
+        .cfli li a:hover {
+            color: #fff;
+        }
+
+        .cfb {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-left: 360px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding-top: 40px;
+        }
+
+        @media(max-width:1024px) {
+            .cfb {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 0;
+                gap: 24px;
+            }
+        }
+
+        .cfbrand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cfbrandl {
+            font-family: var(--h);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            letter-spacing: -.03em;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cfbrandd {
+            font-size: 14px;
+            color: #999;
+            max-width: 260px;
+            line-height: 1.5;
+        }
+
+        .cfleg {
+            display: flex;
+            gap: 20px;
+        }
+
+        .cfleg a {
+            color: #999;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .cfleg a:hover {
+            color: #fff;
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s var(--ease), transform .6s var(--ease);
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">
+                <div class="nav__logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 4V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M6 4C12 4 17 6 17 10C17 14 12 16 6 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="10" y="8.5" width="4" height="3" fill="currentColor" fill-opacity="0.9"/>
+</svg></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em;">ThinkPixel</span>
+        </div></a>
+        <ul class="nav__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:8px;"><a href="contact.html"
+                class="btn-nav btn-nav--desktop">Hire Us</a><button class="nav__hamburger" id="hamburger"
+                aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+        <div class="nav__mobile" id="mobileMenu"><a href="index.html">Home</a><a href="services.html">Services</a><a
+                href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html" class="btn-nav">Hire
+                Us</a></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-inner">
+                <div data-reveal>
+                    <div class="hero__kicker">
+                        <div class="kicker-dot"></div> Support Team Online
+                    </div>
+                    <h1>We've Got<br><em>Your Back.</em></h1>
+                    <p class="hero__sub">Dedicated support from real humans who know your project. No bots, no generic
+                        scripts — just fast, expert help.</p>
+                    <div class="hero__btns">
+                        <a href="#form" class="btn-primary">Submit a Ticket <span class="material-symbols-outlined"
+                                style="font-size:18px;">arrow_forward</span></a>
+                        <a href="support-help.html" class="btn-secondary">Browse Help Center</a>
+                    </div>
+                </div>
+                <div data-reveal>
+                    <div class="chat-preview">
+                        <div class="chat-header">
+                            <div class="chat-avatar">A</div>
+                            <div>
+                                <div class="chat-agent-name">Arya — Account Manager</div>
+                                <div class="chat-status">Online now</div>
+                            </div>
+                        </div>
+                        <div class="chat-msgs">
+                            <div class="msg msg-agent">Hi! 👋 How can I help you today? I'm here live and ready.</div>
+                            <div class="msg msg-user">The mobile nav looks off on my iPhone 14 Pro.</div>
+                            <div class="msg msg-agent">Got it — can you share a screenshot? I'll have our frontend team
+                                fix it within the hour. 🔧</div>
+                        </div>
+                        <div class="chat-input-row">
+                            <div class="chat-input-text">Type a message…</div>
+                            <div class="chat-send"><span class="material-symbols-outlined">send</span></div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="channels">
+        <div class="container">
+            <div style="margin-bottom:56px;" data-reveal>
+                <div class="stag">How to Reach Us</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">Choose
+                    Your Channel</h2>
+                <p style="font-size:16px;color:var(--t2);margin-top:12px;max-width:480px;line-height:1.7;">Every channel
+                    connects you to a real person — not a ticket queue, not a bot.</p>
+            </div>
+            <div class="ch-grid">
+                <div class="ch-card dark" data-reveal>
+                    <div class="ch-icon" style="background:rgba(255,255,255,.1);"><span
+                            class="material-symbols-outlined" style="color:#fff;">chat_bubble</span></div>
+                    <div class="ch-title">Live Chat</div>
+                    <div class="ch-desc">Fastest channel. Connect with your account manager or a specialist in under 2
+                        minutes.</div>
+                    <div class="ch-pill" style="background:rgba(34,197,94,.15);color:#4ade80;"><span
+                            style="width:6px;height:6px;background:#4ade80;border-radius:50%;display:inline-block;"></span>
+                        Online · &lt;2 min</div>
+                </div>
+                <div class="ch-card" data-reveal>
+                    <div class="ch-icon" style="background:rgba(59,130,246,.08);"><span
+                            class="material-symbols-outlined" style="color:#3b82f6;">videocam</span></div>
+                    <div class="ch-title">Video Call</div>
+                    <div class="ch-desc">Schedule a screen-share call for reviews, walkthroughs, or strategy sessions.
+                    </div>
+                    <div class="ch-pill" style="background:var(--s);color:var(--t2);">Book 30-min slot</div>
+                </div>
+                <div class="ch-card" data-reveal>
+                    <div class="ch-icon" style="background:rgba(249,115,22,.08);"><span
+                            class="material-symbols-outlined" style="color:#f97316;">mail</span></div>
+                    <div class="ch-title">Email</div>
+                    <div class="ch-desc">Send us a detailed message and get a thorough reply within 4 business hours.
+                    </div>
+                    <div class="ch-pill" style="background:var(--s);color:var(--t2);">support@thinkpixel.io</div>
+                </div>
+                <div class="ch-card" data-reveal>
+                    <div class="ch-icon" style="background:rgba(168,85,247,.08);"><span
+                            class="material-symbols-outlined" style="color:#a855f7;">phone_in_talk</span></div>
+                    <div class="ch-title">Phone</div>
+                    <div class="ch-desc">Call us directly for urgent matters. Mon–Fri 9–6 IST with on-call for
+                        production issues.</div>
+                    <div class="ch-pill" style="background:var(--s);color:var(--t2);">Mon–Fri · 9–6 IST</div>
+                </div>
+                <div class="ch-card" data-reveal>
+                    <div class="ch-icon" style="background:rgba(20,184,166,.08);"><span
+                            class="material-symbols-outlined" style="color:#14b8a6;">book</span></div>
+                    <div class="ch-title">Help Center</div>
+                    <div class="ch-desc">Guides, tutorials, and FAQs available 24/7 — most questions answered instantly.
+                    </div>
+                    <div class="ch-pill" style="background:var(--s);"><a href="support-help.html"
+                            style="color:var(--t2);">Browse articles →</a></div>
+                </div>
+                <div class="ch-card" data-reveal>
+                    <div class="ch-icon" style="background:rgba(34,197,94,.08);"><span class="material-symbols-outlined"
+                            style="color:#22c55e;">monitor_heart</span></div>
+                    <div class="ch-title">System Status</div>
+                    <div class="ch-desc">Real-time status of all services and infrastructure. Is something down? Check
+                        here first.</div>
+                    <div class="ch-pill" style="background:rgba(34,197,94,.1);color:#16a34a;"><span
+                            style="width:6px;height:6px;background:#22c55e;border-radius:50%;display:inline-block;"></span>
+                        All systems operational</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="prio">
+        <div class="container">
+            <div style="margin-bottom:56px;" data-reveal>
+                <div class="stag">SLA</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">
+                    Response Times</h2>
+                <p style="font-size:16px;color:var(--t2);margin-top:12px;">We match our urgency to yours.</p>
+            </div>
+            <div class="prio-rows" data-reveal>
+                <div class="prio-row">
+                    <div class="prio-badge" style="background:rgba(239,68,68,.1);color:#ef4444;">P1</div>
+                    <div class="prio-label">Critical / Production Down</div>
+                    <div class="prio-desc">Live site or app completely unavailable or critical data issue.</div>
+                    <div class="prio-time">≤ 1 hr · 24/7</div>
+                </div>
+                <div class="prio-row">
+                    <div class="prio-badge" style="background:rgba(249,115,22,.1);color:#f97316;">P2</div>
+                    <div class="prio-label">High / Major Feature Broken</div>
+                    <div class="prio-desc">Significant feature unavailable or severely degraded.</div>
+                    <div class="prio-time">≤ 4 hrs</div>
+                </div>
+                <div class="prio-row">
+                    <div class="prio-badge" style="background:rgba(234,179,8,.1);color:#ca8a04;">P3</div>
+                    <div class="prio-label">Medium / Minor Issue</div>
+                    <div class="prio-desc">Minor impairment with a workaround available.</div>
+                    <div class="prio-time">≤ 1 day</div>
+                </div>
+                <div class="prio-row">
+                    <div class="prio-badge" style="background:rgba(34,197,94,.1);color:#16a34a;">P4</div>
+                    <div class="prio-label">Low / General Query</div>
+                    <div class="prio-desc">Questions, change requests, feedback and guidance.</div>
+                    <div class="prio-time">≤ 2 days</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="team">
+        <div class="container">
+            <div style="margin-bottom:56px;" data-reveal>
+                <div class="stag">Your Team</div>
+                <h2 style="font-size:clamp(32px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">Meet
+                    Your Support Squad</h2>
+                <p style="font-size:16px;color:var(--t2);margin-top:12px;">Real people who know your project, always
+                    just a message away.</p>
+            </div>
+            <div class="team-grid">
+                <div class="team-card" data-reveal>
+                    <div class="t-avatar" style="background:linear-gradient(135deg,#7B2FBE,#3b82f6);">A</div>
+                    <div class="t-name">Arya M.</div>
+                    <div class="t-role">Account Manager</div>
+                    <div class="t-online">Online</div>
+                </div>
+                <div class="team-card" data-reveal>
+                    <div class="t-avatar" style="background:linear-gradient(135deg,#f97316,#ef4444);">R</div>
+                    <div class="t-name">Raj K.</div>
+                    <div class="t-role">Technical Lead</div>
+                    <div class="t-online">Online</div>
+                </div>
+                <div class="team-card" data-reveal>
+                    <div class="t-avatar" style="background:linear-gradient(135deg,#14b8a6,#3b82f6);">S</div>
+                    <div class="t-name">Sita P.</div>
+                    <div class="t-role">Design Lead</div>
+                    <div class="t-online">In a meeting</div>
+                </div>
+                <div class="team-card" data-reveal>
+                    <div class="t-avatar" style="background:linear-gradient(135deg,#eab308,#22c55e);">V</div>
+                    <div class="t-name">Venu T.</div>
+                    <div class="t-role">Dev Support</div>
+                    <div class="t-online">Online</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="form-section" id="form">
+        <div class="container">
+            <div class="form-grid">
+                <div class="form-meta" data-reveal>
+                    <div>
+                        <div class="stag">Submit a Ticket</div>
+                        <h2
+                            style="font-size:clamp(28px,3.5vw,48px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">
+                            Tell Us Everything</h2>
+                        <p style="font-size:16px;color:var(--t2);margin-top:16px;line-height:1.8;">More context = faster
+                            resolution. Screenshots and steps to reproduce are always welcome.</p>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><span class="material-symbols-outlined">schedule</span></div>
+                        <div>
+                            <div class="meta-label">Response Time</div>
+                            <div class="meta-val">Within 4 business hours</div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><span class="material-symbols-outlined">event</span></div>
+                        <div>
+                            <div class="meta-label">Office Hours</div>
+                            <div class="meta-val">Mon–Fri, 9am–6pm IST</div>
+                        </div>
+                    </div>
+                    <div class="meta-item">
+                        <div class="meta-icon"><span class="material-symbols-outlined">alternate_email</span></div>
+                        <div>
+                            <div class="meta-label">Email</div>
+                            <div class="meta-val">support@thinkpixel.io</div>
+                        </div>
+                    </div>
+                </div>
+                <form class="sform" data-reveal id="ticketForm" onsubmit="submitTicket(event)">
+                    <div class="form-row2">
+                        <div class="fg"><label class="fl">First Name</label><input class="fi" type="text"
+                                placeholder="Arya" required></div>
+                        <div class="fg"><label class="fl">Last Name</label><input class="fi" type="text"
+                                placeholder="Mehta" required></div>
+                    </div>
+                    <div class="fg"><label class="fl">Email</label><input class="fi" type="email"
+                            placeholder="arya@company.com" required></div>
+                    <div class="fg"><label class="fl">Priority</label><select class="fsel">
+                            <option>P4 — General Query</option>
+                            <option>P3 — Minor Issue</option>
+                            <option>P2 — Major Issue</option>
+                            <option>P1 — Critical (Production Down)</option>
+                        </select></div>
+                    <div class="fg"><label class="fl">Describe your issue</label><textarea class="fta"
+                            placeholder="Please describe the issue in detail. Include steps to reproduce, what you expected, and what happened."
+                            required></textarea></div>
+                    <button type="submit" class="fsub">Submit Ticket <span class="material-symbols-outlined"
+                            style="font-size:18px;">send</span></button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-wrapper">
+        <footer class="custom-footer">
+            <div class="footer-pill-tr">
+                <div class="footer-socials"><a href="#" class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">language</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">share</span></a><a href="#"
+                        class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">alternate_email</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">photo_camera</span></a></div>
+                <div class="curve-tr-left"></div>
+                <div class="curve-tr-bottom"></div>
+            </div>
+            <div class="cfg">
+                <div class="cfl">
+                    <div>
+                        <p style="font-size:22px;color:#ccc;font-weight:400;">Got a project? Need an Unfair Advantage?
+                        </p>
+                        <h2 class="cft">Crafting Since 2026</h2>
+                    </div>
+                    <div class="cfn">
+                        <h4 style="font-size:20px;font-weight:500;color:#fff;">Subscribe to our newsletter</h4>
+                        <p style="font-size:15px;color:#999;">Stay updated with the latest in design.</p>
+                        <form class="cfig" onsubmit="event.preventDefault();"><span
+                                class="material-symbols-outlined">mail</span><input type="email" class="cfinput"
+                                placeholder="enter your email" required><button type="submit"
+                                class="cfsub">Subscribe</button></form>
+                    </div>
+                </div>
+                <div class="cfr">
+                    <div>
+                        <h4 class="cfct">Company</h4>
+                        <ul class="cfli">
+                            <li><a href="about.html">Who we are</a></li>
+                            <li><a href="services.html">Our services</a></li>
+                            <li><a href="contact.html">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Services</h4>
+                        <ul class="cfli">
+                            <li><a href="service-web-design.html">Web Design</a></li>
+                            <li><a href="service-mobile-app.html">Mobile App</a></li>
+                            <li><a href="service-ai-product.html">AI Product</a></li>
+                            <li><a href="service-uiux.html">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Support</h4>
+                        <ul class="cfli">
+                            <li><a href="support-client.html">Client support</a></li>
+                            <li><a href="support-help.html">Help center</a></li>
+                            <li><a href="support-feedback.html">Feedback</a></li>
+                            <li><a href="support-status.html">System status</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="cfb">
+                <div class="cfbrand">
+                    <div class="cfbrandl"><span class="material-symbols-outlined"
+                            style="font-variation-settings:'FILL' 1;font-size:24px;">api</span>Think Pixel</div>
+                    <div class="cfbrandd">Gearing your company through an innovative digital strategy.</div>
+                </div>
+                <div class="cfleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Copyright</a></div>
+            </div>
+            <div class="footer-pill-bl">
+                <div class="cp">© 2026 ThinkPixel is Proudly Powered by the Web</div>
+                <div class="curve-bl-top"></div>
+                <div class="curve-bl-right"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+        const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+        hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.setAttribute('aria-expanded', o); });
+        mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { mm.classList.remove('open'); }));
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } }); }, { threshold: .1 });
+        document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+        function submitTicket(e) { e.preventDefault(); document.getElementById('ticketForm').innerHTML = '<div style="text-align:center;padding:48px 24px;"><div style="font-size:52px;margin-bottom:16px;">✅</div><h3 style="font-size:28px;font-weight:800;letter-spacing:-.03em;">Ticket Submitted!</h3><p style="color:var(--t2);margin-top:10px;font-size:16px;">We\'ll respond within 4 business hours.</p></div>'; }
+    </script>
+</body>
+
+</html>

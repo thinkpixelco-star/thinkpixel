@@ -1,0 +1,17 @@
+{
+  "name": "malcomone-main",
+  "version": "1.0.0",
+  "type": "module",
+  "description": "MalcomOne — High-End Digital Agency",
+  "scripts": {
+    "dev": "vite --host 0.0.0.0 --port 3000",
+    "build": "vite build",
+    "preview": "vite preview"
+  },
+  "devDependencies": {
+    "vite": "^5.2.0"
+  },
+  "dependencies": {
+    "puppeteer": "^24.37.5"
+  }
+}

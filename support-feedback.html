@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="description" content="Think Pixel Feedback — Share your experience, ideas and suggestions with us." />
+    <title>Share Feedback — Think Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+    <style>
+        :root {
+            --h: "Inter Tight", -apple-system, sans-serif;
+            --b: "Inter", -apple-system, sans-serif;
+            --bg: #fff;
+            --s: #f5f5f7;
+            --t1: #1d1d1f;
+            --t2: #6e6e73;
+            --t3: #aeaeb2;
+            --brd: #e5e5ea;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--b);
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--h);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1280px;
+            width: 100%;
+            padding: 0 5vw;
+            margin: 0 auto;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        .nav {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .nav.scrolled .nav__inner {
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(32px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .1);
+        }
+
+        .nav__inner {
+            pointer-events: auto;
+            max-width: calc(1280px - 10vw);
+            width: calc(100% - 10vw);
+            padding: 0 16px;
+            height: 64px;
+            background: rgba(255, 255, 255, .5);
+            backdrop-filter: blur(20px);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            transition: all .3s var(--ease);
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            flex-shrink: 0;
+        }
+
+        .nav__logo-mark {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--t2);
+            transition: color .2s;
+        }
+
+        .nav__links a:hover {
+            color: var(--t1);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: #000;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: all .3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav__hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--t1);
+            border-radius: 2px;
+        }
+
+        .nav__mobile {
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(.98);
+            transform-origin: top;
+            transition: all .4s var(--ease);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 12px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, .1);
+            padding: 32px 24px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav__mobile.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .nav__mobile a {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--brd);
+        }
+
+        .nav__mobile a:last-child {
+            border: none;
+        }
+
+        @media(max-width:900px) {
+
+            .nav__links,
+            .btn-nav--desktop {
+                display: none;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+        }
+
+        /* HERO — warm gradient, conversational */
+        .hero {
+            padding: 160px 0 80px;
+            background: linear-gradient(160deg, #fff8f0 0%, #fff 60%);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -20%;
+            left: -10%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(251, 191, 36, .12) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero::after {
+            content: '';
+            position: absolute;
+            bottom: -10%;
+            right: -5%;
+            width: 400px;
+            height: 400px;
+            background: radial-gradient(circle, rgba(168, 85, 247, .08) 0%, transparent 70%);
+            pointer-events: none;
+        }
+
+        .hero-eyebrow {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: rgba(251, 191, 36, .12);
+            border: 1px solid rgba(251, 191, 36, .25);
+            border-radius: 999px;
+            padding: 6px 16px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #92400e;
+            margin-bottom: 24px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 7vw, 96px);
+            font-weight: 800;
+            letter-spacing: -.05em;
+            line-height: .95;
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .hero__sub {
+            font-size: 18px;
+            color: var(--t2);
+            margin-bottom: 16px;
+            position: relative;
+            z-index: 1;
+            max-width: 480px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        /* STEP PROGRESS */
+        .step-bar {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0;
+            margin: 48px auto 0;
+            max-width: 480px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .step-dot {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            background: var(--s);
+            border: 2px solid var(--brd);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--t3);
+            transition: all .3s var(--ease);
+            flex-shrink: 0;
+        }
+
+        .step-dot.active {
+            background: var(--t1);
+            border-color: var(--t1);
+            color: #fff;
+        }
+
+        .step-dot.done {
+            background: #22c55e;
+            border-color: #22c55e;
+            color: #fff;
+        }
+
+        .step-line {
+            flex: 1;
+            height: 2px;
+            background: var(--brd);
+            transition: background .3s;
+        }
+
+        .step-line.done {
+            background: #22c55e;
+        }
+
+        /* WIZARD FORM */
+        .wizard {
+            max-width: 720px;
+            margin: 64px auto 0;
+            position: relative;
+        }
+
+        .step-panel {
+            display: none;
+        }
+
+        .step-panel.active {
+            display: block;
+        }
+
+        .step-label {
+            font-size: 13px;
+            font-weight: 700;
+            letter-spacing: .08em;
+            text-transform: uppercase;
+            color: var(--t3);
+            margin-bottom: 12px;
+            text-align: center;
+        }
+
+        .step-question {
+            font-size: clamp(22px, 3vw, 36px);
+            font-weight: 800;
+            letter-spacing: -.03em;
+            text-align: center;
+            margin-bottom: 40px;
+            line-height: 1.2;
+        }
+
+        /* EMOJI RATING */
+        .emoji-row {
+            display: flex;
+            justify-content: center;
+            gap: 16px;
+            flex-wrap: wrap;
+            margin-bottom: 32px;
+        }
+
+        .emo {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+            cursor: pointer;
+            padding: 20px 16px;
+            border-radius: 20px;
+            background: var(--s);
+            border: 2px solid transparent;
+            transition: all .3s var(--ease);
+            min-width: 80px;
+        }
+
+        .emo:hover {
+            background: #fff;
+            border-color: var(--brd);
+            transform: translateY(-4px);
+        }
+
+        .emo.selected {
+            background: #fff;
+            border-color: var(--t1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, .08);
+        }
+
+        .emo-face {
+            font-size: 40px;
+            line-height: 1;
+        }
+
+        .emo-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--t2);
+        }
+
+        /* CATEGORY CHIPS */
+        .chip-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .chip {
+            padding: 10px 20px;
+            border-radius: 999px;
+            border: 1.5px solid var(--brd);
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all .25s;
+            background: #fff;
+        }
+
+        .chip:hover {
+            border-color: var(--t1);
+        }
+
+        .chip.selected {
+            background: var(--t1);
+            color: #fff;
+            border-color: var(--t1);
+        }
+
+        /* STAR RATING */
+        .star-row {
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+            margin-bottom: 32px;
+        }
+
+        .star {
+            font-size: 48px;
+            cursor: pointer;
+            transition: transform .15s, opacity .15s;
+            opacity: .25;
+            color: #f59e0b;
+        }
+
+        .star.lit {
+            opacity: 1;
+        }
+
+        .star:hover {
+            transform: scale(1.15);
+        }
+
+        /* TEXTAREA */
+        .wiz-ta {
+            width: 100%;
+            padding: 18px 20px;
+            border-radius: 20px;
+            border: 1.5px solid var(--brd);
+            font-family: var(--b);
+            font-size: 16px;
+            color: var(--t1);
+            background: #fff;
+            outline: none;
+            min-height: 160px;
+            resize: vertical;
+            transition: border-color .2s, box-shadow .2s;
+            line-height: 1.7;
+        }
+
+        .wiz-ta:focus {
+            border-color: var(--t1);
+            box-shadow: 0 0 0 3px rgba(0, 0, 0, .05);
+        }
+
+        .char-count {
+            text-align: right;
+            font-size: 12px;
+            color: var(--t3);
+            margin-top: 8px;
+        }
+
+        /* NAV BUTTONS */
+        .wiz-nav {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 40px;
+            align-items: center;
+        }
+
+        .wiz-back {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 12px 20px;
+            background: var(--s);
+            color: var(--t1);
+            border-radius: 999px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            border: none;
+            font-family: var(--b);
+            transition: all .2s;
+        }
+
+        .wiz-back:hover {
+            background: #e5e5ea;
+        }
+
+        .wiz-next {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: var(--t1);
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            cursor: pointer;
+            border: none;
+            font-family: var(--h);
+            transition: all .3s var(--ease);
+        }
+
+        .wiz-next:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(0, 0, 0, .2);
+        }
+
+        /* SUCCESS */
+        .success-screen {
+            text-align: center;
+            padding: 60px 24px;
+            display: none;
+        }
+
+        .success-screen.show {
+            display: block;
+        }
+
+        .success-icon {
+            font-size: 80px;
+            margin-bottom: 24px;
+            animation: popIn .5s var(--ease);
+        }
+
+        @keyframes popIn {
+            0% {
+                transform: scale(0);
+            }
+
+            80% {
+                transform: scale(1.1);
+            }
+
+            100% {
+                transform: scale(1);
+            }
+        }
+
+        .success-screen h2 {
+            font-size: 36px;
+            font-weight: 800;
+            letter-spacing: -.04em;
+            margin-bottom: 12px;
+        }
+
+        .success-screen p {
+            font-size: 17px;
+            color: var(--t2);
+        }
+
+        .back-home {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 32px;
+            padding: 14px 28px;
+            background: var(--t1);
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all .3s;
+        }
+
+        .back-home:hover {
+            transform: translateY(-2px);
+        }
+
+        /* QUOTES / SOCIAL PROOF */
+        .proof {
+            padding: 100px 0;
+            background: var(--s);
+        }
+
+        .proof-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+        }
+
+        @media(max-width:900px) {
+            .proof-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:560px) {
+            .proof-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .proof-card {
+            background: #fff;
+            border-radius: 24px;
+            padding: 32px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            border: 1px solid var(--brd);
+        }
+
+        .proof-stars {
+            display: flex;
+            gap: 4px;
+        }
+
+        .proof-stars span {
+            color: #f59e0b;
+            font-size: 18px;
+        }
+
+        .proof-text {
+            font-size: 15px;
+            color: var(--t1);
+            line-height: 1.7;
+        }
+
+        .proof-author {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            margin-top: 4px;
+        }
+
+        .proof-avatar {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            font-size: 14px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .proof-name {
+            font-size: 14px;
+            font-weight: 700;
+        }
+
+        .proof-role {
+            font-size: 12px;
+            color: var(--t2);
+        }
+
+        .stag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .stag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--t3);
+        }
+
+        .footer-wrapper {
+            background: var(--bg);
+            padding: 40px 40px 0;
+            overflow: hidden;
+        }
+
+        @media(max-width:768px) {
+            .footer-wrapper {
+                padding: 24px 16px 0;
+            }
+        }
+
+        .custom-footer {
+            background: #111;
+            color: #fff;
+            border-radius: 40px;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 80px 80px 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        @media(max-width:768px) {
+            .custom-footer {
+                padding: 40px 20px;
+                border-top-right-radius: 40px;
+                overflow: hidden;
+            }
+        }
+
+        .footer-pill-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 0 0 24px 24px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            z-index: 2;
+        }
+
+        @media(max-width:768px) {
+            .footer-pill-tr {
+                position: static;
+                padding: 0;
+                background: transparent;
+                margin-bottom: 32px;
+            }
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            background: var(--bg);
+        }
+
+        @media(max-width:768px) {
+            .footer-socials {
+                background: transparent;
+            }
+        }
+
+        .curve-tr-left,
+        .curve-tr-bottom {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        @media(max-width:768px) {
+
+            .curve-tr-left,
+            .curve-tr-bottom {
+                display: none;
+            }
+        }
+
+        .curve-tr-left {
+            top: 0;
+            left: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-tr-bottom {
+            right: 0;
+            bottom: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .footer-pill-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--bg);
+            padding: 24px 24px 0 0;
+            border-top-right-radius: 40px;
+            z-index: 2;
+        }
+
+        @media(max-width:1024px) {
+            .footer-pill-bl {
+                position: static;
+                margin-top: 40px;
+                padding: 0;
+                background: transparent;
+            }
+
+            .curve-bl-top,
+            .curve-bl-right {
+                display: none;
+            }
+        }
+
+        .curve-bl-top,
+        .curve-bl-right {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        .curve-bl-top {
+            left: 0;
+            top: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-bl-right {
+            bottom: 0;
+            right: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .si {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .si:hover {
+            transform: translateY(-4px);
+            background: #333;
+        }
+
+        .cp {
+            color: #666;
+            font-size: 14px;
+            border: 1px solid #eaeaea;
+            padding: 16px 24px;
+            border-radius: 99px;
+            display: inline-block;
+        }
+
+        .cfg {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        @media(max-width:1024px) {
+            .cfg {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        .cfl {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .cft {
+            font-family: var(--h);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            color: #fff;
+        }
+
+        .cfig {
+            display: flex;
+            background: #1e1e1e;
+            border-radius: 99px;
+            padding: 6px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .cfig .material-symbols-outlined {
+            padding-left: 16px;
+            color: #666;
+            font-size: 20px;
+        }
+
+        .cfinput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            font-family: var(--b);
+        }
+
+        .cfinput::placeholder {
+            color: #666;
+        }
+
+        .cfsub {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 99px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--b);
+        }
+
+        .cfr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 16px;
+        }
+
+        @media(max-width:768px) {
+            .cfr {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .cfr {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cfct {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cfli {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cfli li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cfli li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .cfli li a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color .2s;
+        }
+
+        .cfli li a:hover {
+            color: #fff;
+        }
+
+        .cfb {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-left: 360px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding-top: 40px;
+        }
+
+        @media(max-width:1024px) {
+            .cfb {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 0;
+                gap: 24px;
+            }
+        }
+
+        .cfbrand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cfbrandl {
+            font-family: var(--h);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cfbrandd {
+            font-size: 14px;
+            color: #999;
+            max-width: 260px;
+            line-height: 1.5;
+        }
+
+        .cfleg {
+            display: flex;
+            gap: 20px;
+        }
+
+        .cfleg a {
+            color: #999;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .cfleg a:hover {
+            color: #fff;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">
+                <div class="nav__logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 4V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M6 4C12 4 17 6 17 10C17 14 12 16 6 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="10" y="8.5" width="4" height="3" fill="currentColor" fill-opacity="0.9"/>
+</svg></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em;">ThinkPixel</span>
+        </div></a>
+        <ul class="nav__links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="services.html">Services</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="contact.html">Contact</a></li>
+        </ul>
+        <div style="display:flex;align-items:center;gap:8px;"><a href="contact.html"
+                class="btn-nav btn-nav--desktop">Hire Us</a><button class="nav__hamburger" id="hamburger"
+                aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+        <div class="nav__mobile" id="mobileMenu"><a href="index.html">Home</a><a href="services.html">Services</a><a
+                href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html" class="btn-nav">Hire
+                Us</a></div>
+        </div>
+    </nav>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-eyebrow">💬 Share Your Thoughts</div>
+            <h1>How Are We Doing?</h1>
+            <p class="hero__sub">Your feedback shapes how we work. Every response is read by a real person on our team.
+            </p>
+            <!-- STEP PROGRESS -->
+            <div class="step-bar" id="stepBar">
+                <div class="step-dot active" id="dot0">1</div>
+                <div class="step-line" id="line0"></div>
+                <div class="step-dot" id="dot1">2</div>
+                <div class="step-line" id="line1"></div>
+                <div class="step-dot" id="dot2">3</div>
+                <div class="step-line" id="line2"></div>
+                <div class="step-dot" id="dot3">4</div>
+            </div>
+        </div>
+    </section>
+
+    <section style="padding:64px 0 120px;">
+        <div class="container">
+            <div class="wizard" id="wizard">
+
+                <!-- STEP 1: Overall feeling -->
+                <div class="step-panel active" id="panel0">
+                    <div class="step-label">Step 1 of 4</div>
+                    <div class="step-question">How would you describe your overall experience?</div>
+                    <div class="emoji-row" id="emoRow">
+                        <div class="emo" onclick="selectEmo(this,'terrible')">
+                            <div class="emo-face">😞</div>
+                            <div class="emo-label">Terrible</div>
+                        </div>
+                        <div class="emo" onclick="selectEmo(this,'bad')">
+                            <div class="emo-face">😕</div>
+                            <div class="emo-label">Bad</div>
+                        </div>
+                        <div class="emo" onclick="selectEmo(this,'ok')">
+                            <div class="emo-face">😐</div>
+                            <div class="emo-label">Okay</div>
+                        </div>
+                        <div class="emo" onclick="selectEmo(this,'good')">
+                            <div class="emo-face">😊</div>
+                            <div class="emo-label">Good</div>
+                        </div>
+                        <div class="emo" onclick="selectEmo(this,'great')">
+                            <div class="emo-face">🤩</div>
+                            <div class="emo-label">Amazing!</div>
+                        </div>
+                    </div>
+                    <div class="wiz-nav">
+                        <div></div><button class="wiz-next" onclick="nextStep(1)">Continue <span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></button>
+                    </div>
+                </div>
+
+                <!-- STEP 2: Category -->
+                <div class="step-panel" id="panel1">
+                    <div class="step-label">Step 2 of 4</div>
+                    <div class="step-question">What area does your feedback relate to?</div>
+                    <div class="chip-row" id="chipRow">
+                        <div class="chip" onclick="selectChip(this)">Design quality</div>
+                        <div class="chip" onclick="selectChip(this)">Communication</div>
+                        <div class="chip" onclick="selectChip(this)">Timelines & delivery</div>
+                        <div class="chip" onclick="selectChip(this)">Technical execution</div>
+                        <div class="chip" onclick="selectChip(this)">Support experience</div>
+                        <div class="chip" onclick="selectChip(this)">Pricing & value</div>
+                        <div class="chip" onclick="selectChip(this)">Overall process</div>
+                        <div class="chip" onclick="selectChip(this)">Something else</div>
+                    </div>
+                    <div class="wiz-nav"><button class="wiz-back" onclick="goStep(0)"><span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+                            Back</button><button class="wiz-next" onclick="nextStep(2)">Continue <span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></button>
+                    </div>
+                </div>
+
+                <!-- STEP 3: Star rating + written -->
+                <div class="step-panel" id="panel2">
+                    <div class="step-label">Step 3 of 4</div>
+                    <div class="step-question">How would you rate us out of 5?</div>
+                    <div class="star-row" id="starRow">
+                        <span class="star" onclick="rateStar(1)" onmouseover="hoverStar(1)"
+                            onmouseout="unhoverStar()">★</span>
+                        <span class="star" onclick="rateStar(2)" onmouseover="hoverStar(2)"
+                            onmouseout="unhoverStar()">★</span>
+                        <span class="star" onclick="rateStar(3)" onmouseover="hoverStar(3)"
+                            onmouseout="unhoverStar()">★</span>
+                        <span class="star" onclick="rateStar(4)" onmouseover="hoverStar(4)"
+                            onmouseout="unhoverStar()">★</span>
+                        <span class="star" onclick="rateStar(5)" onmouseover="hoverStar(5)"
+                            onmouseout="unhoverStar()">★</span>
+                    </div>
+                    <div class="step-question" style="font-size:clamp(18px,2vw,26px);margin-bottom:16px;">Tell us more
+                        (optional)</div>
+                    <textarea class="wiz-ta" id="feedbackText" maxlength="500"
+                        placeholder="What went well? What could be better? Any specific suggestions?"
+                        oninput="document.getElementById('charCount').textContent=this.value.length+'/500'"></textarea>
+                    <div class="char-count" id="charCount">0/500</div>
+                    <div class="wiz-nav"><button class="wiz-back" onclick="goStep(1)"><span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+                            Back</button><button class="wiz-next" onclick="nextStep(3)">Continue <span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></button>
+                    </div>
+                </div>
+
+                <!-- STEP 4: Identify yourself (optional) -->
+                <div class="step-panel" id="panel3">
+                    <div class="step-label">Step 4 of 4</div>
+                    <div class="step-question">Any closing thoughts? (optional)</div>
+                    <div style="display:flex;flex-direction:column;gap:14px;max-width:560px;margin:0 auto 32px;">
+                        <div style="display:flex;flex-direction:column;gap:6px;"><label
+                                style="font-size:13px;font-weight:600;">Your Name (optional)</label><input type="text"
+                                placeholder="Arya Mehta"
+                                style="padding:13px 16px;border-radius:14px;border:1.5px solid var(--brd);font-family:var(--b);font-size:15px;color:var(--t1);background:#fff;outline:none;transition:border-color .2s;"
+                                onfocus="this.style.borderColor='var(--t1)'"
+                                onblur="this.style.borderColor='var(--brd)'"></div>
+                        <div style="display:flex;flex-direction:column;gap:6px;"><label
+                                style="font-size:13px;font-weight:600;">Email (so we can follow up)</label><input
+                                type="email" placeholder="arya@company.com"
+                                style="padding:13px 16px;border-radius:14px;border:1.5px solid var(--brd);font-family:var(--b);font-size:15px;color:var(--t1);background:#fff;outline:none;transition:border-color .2s;"
+                                onfocus="this.style.borderColor='var(--t1)'"
+                                onblur="this.style.borderColor='var(--brd)'"></div>
+                        <div style="display:flex;align-items:center;gap:10px;margin-top:4px;"><input type="checkbox"
+                                id="anonymous" style="width:16px;height:16px;accent-color:#000;cursor:pointer;"><label
+                                for="anonymous" style="font-size:14px;color:var(--t2);cursor:pointer;">Submit
+                                anonymously. I don't want a follow-up.</label></div>
+                    </div>
+                    <div class="wiz-nav"><button class="wiz-back" onclick="goStep(2)"><span
+                                class="material-symbols-outlined" style="font-size:18px;">arrow_back</span>
+                            Back</button><button class="wiz-next" onclick="submitFeedback()"
+                            style="background:linear-gradient(135deg,#7B2FBE,#3b82f6);">Submit Feedback 🎉</button>
+                    </div>
+                </div>
+
+                <!-- SUCCESS -->
+                <div class="success-screen" id="successScreen">
+                    <div class="success-icon">🎉</div>
+                    <h2>Thank You!</h2>
+                    <p>Your feedback is genuinely valuable to us.<br>We read every single response.</p>
+                    <a href="index.html" class="back-home">Back to Homepage <span class="material-symbols-outlined"
+                            style="font-size:18px;">arrow_forward</span></a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL PROOF -->
+    <section class="proof">
+        <div class="container">
+            <div style="text-align:center;margin-bottom:56px;">
+                <div class="stag" style="justify-content:center;">Client Voice</div>
+                <h2 style="font-size:clamp(28px,4vw,52px);font-weight:800;letter-spacing:-.04em;margin-top:12px;">What
+                    Clients Are Saying</h2>
+            </div>
+            <div class="proof-grid">
+                <div class="proof-card">
+                    <div class="proof-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <div class="proof-text">"Think Pixel completely transformed our digital presence. The attention to
+                        detail in the design and the speed of iteration was unlike any agency I've worked with."</div>
+                    <div class="proof-author">
+                        <div class="proof-avatar" style="background:linear-gradient(135deg,#7B2FBE,#3b82f6);">K</div>
+                        <div>
+                            <div class="proof-name">Kavya R.</div>
+                            <div class="proof-role">CEO, Lumen Labs</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proof-card">
+                    <div class="proof-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <div class="proof-text">"From the very first call we knew they understood our vision. The final
+                        product exceeded every expectation. Communication was always proactive and clear."</div>
+                    <div class="proof-author">
+                        <div class="proof-avatar" style="background:linear-gradient(135deg,#f97316,#ef4444);">A</div>
+                        <div>
+                            <div class="proof-name">Arjun M.</div>
+                            <div class="proof-role">Founder, Orbit AI</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="proof-card">
+                    <div class="proof-stars"><span>★</span><span>★</span><span>★</span><span>★</span><span>★</span>
+                    </div>
+                    <div class="proof-text">"The support didn't stop at launch. They were there to help us through every
+                        post-launch question and iteration. 10/10 would recommend to anyone serious about building great
+                        digital products."</div>
+                    <div class="proof-author">
+                        <div class="proof-avatar" style="background:linear-gradient(135deg,#14b8a6,#22c55e);">P</div>
+                        <div>
+                            <div class="proof-name">Priya S.</div>
+                            <div class="proof-role">Head of Product, Vasco</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <div class="footer-wrapper">
+        <footer class="custom-footer">
+            <div class="footer-pill-tr">
+                <div class="footer-socials"><a href="#" class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">language</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">share</span></a><a href="#"
+                        class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">alternate_email</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">photo_camera</span></a></div>
+                <div class="curve-tr-left"></div>
+                <div class="curve-tr-bottom"></div>
+            </div>
+            <div class="cfg">
+                <div class="cfl">
+                    <div>
+                        <p style="font-size:22px;color:#ccc;font-weight:400;">Got a project? Need an Unfair Advantage?
+                        </p>
+                        <h2 class="cft">Crafting Since 2026</h2>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px;max-width:420px;">
+                        <h4 style="font-size:20px;font-weight:500;color:#fff;">Subscribe to our newsletter</h4>
+                        <p style="font-size:15px;color:#999;">Stay updated with the latest in design.</p>
+                        <form class="cfig" onsubmit="event.preventDefault();"><span
+                                class="material-symbols-outlined">mail</span><input type="email" class="cfinput"
+                                placeholder="enter your email" required><button type="submit"
+                                class="cfsub">Subscribe</button></form>
+                    </div>
+                </div>
+                <div class="cfr">
+                    <div>
+                        <h4 class="cfct">Company</h4>
+                        <ul class="cfli">
+                            <li><a href="about.html">Who we are</a></li>
+                            <li><a href="services.html">Our services</a></li>
+                            <li><a href="contact.html">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Services</h4>
+                        <ul class="cfli">
+                            <li><a href="service-web-design.html">Web Design</a></li>
+                            <li><a href="service-mobile-app.html">Mobile App</a></li>
+                            <li><a href="service-ai-product.html">AI Product</a></li>
+                            <li><a href="service-uiux.html">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Support</h4>
+                        <ul class="cfli">
+                            <li><a href="support-client.html">Client support</a></li>
+                            <li><a href="support-help.html">Help center</a></li>
+                            <li><a href="support-feedback.html">Feedback</a></li>
+                            <li><a href="support-status.html">System status</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="cfb">
+                <div class="cfbrand">
+                    <div class="cfbrandl"><span class="material-symbols-outlined"
+                            style="font-variation-settings:'FILL' 1;font-size:24px;">api</span>Think Pixel</div>
+                    <div class="cfbrandd">Gearing your company through an innovative digital strategy.</div>
+                </div>
+                <div class="cfleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Copyright</a></div>
+            </div>
+            <div class="footer-pill-bl">
+                <div class="cp">© 2026 ThinkPixel is Proudly Powered by the Web</div>
+                <div class="curve-bl-top"></div>
+                <div class="curve-bl-right"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+        const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+        hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.setAttribute('aria-expanded', o); });
+        mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+        let curStep = 0, starRating = 0;
+        function goStep(n) {
+            document.getElementById('panel' + curStep).classList.remove('active');
+            document.getElementById('dot' + curStep).classList.remove('active');
+            curStep = n;
+            document.getElementById('panel' + n).classList.add('active');
+            document.getElementById('dot' + n).classList.add('active');
+            document.getElementById('panel' + n).scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+        function nextStep(n) { goStep(n); }
+        function selectEmo(el, val) { document.querySelectorAll('.emo').forEach(e => e.classList.remove('selected')); el.classList.add('selected'); el.dataset.val = val; }
+        function selectChip(el) { el.classList.toggle('selected'); }
+        let permRating = 0;
+        function rateStar(n) { permRating = n; document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < n)); }
+        function hoverStar(n) { document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < n)); }
+        function unhoverStar() { document.querySelectorAll('.star').forEach((s, i) => s.classList.toggle('lit', i < permRating)); }
+        function submitFeedback() {
+            document.getElementById('wizard').innerHTML = '';
+            document.getElementById('stepBar').style.display = 'none';
+            const ss = document.createElement('div'); ss.className = 'success-screen show';
+            ss.innerHTML = '<div class="success-icon">🎉</div><h2>Thank You!</h2><p>Your feedback is genuinely valuable to us.<br>We read every single response.</p><a href="index.html" class="back-home">Back to Homepage <span class="material-symbols-outlined" style="font-size:18px;">arrow_forward</span></a>';
+            document.getElementById('wizard').parentElement.appendChild(ss);
+        }
+    </script>
+</body>
+
+</html>

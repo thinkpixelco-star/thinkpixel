@@ -1,0 +1,1589 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1.0" />
+    <meta name="description" content="Think Pixel System Status — Real-time operational status of all services." />
+    <title>System Status — Think Pixel</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Inter+Tight:wght@600;700;800&display=swap"
+        rel="stylesheet">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200"
+        rel="stylesheet">
+    <style>
+        :root {
+            --h: "Inter Tight", -apple-system, sans-serif;
+            --b: "Inter", -apple-system, sans-serif;
+            --bg: #fff;
+            --s: #f5f5f7;
+            --t1: #1d1d1f;
+            --t2: #6e6e73;
+            --t3: #aeaeb2;
+            --brd: #e5e5ea;
+            --ease: cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: var(--b);
+            background: var(--bg);
+            color: var(--t1);
+            overflow-x: hidden;
+        }
+
+        h1,
+        h2,
+        h3,
+        h4 {
+            font-family: var(--h);
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        .container {
+            max-width: 1100px;
+            width: 100%;
+            padding: 0 5vw;
+            margin: 0 auto;
+        }
+
+        @media(max-width:768px) {
+            .container {
+                padding: 0 20px;
+            }
+        }
+
+        /* NAV */
+        .nav {
+            position: fixed;
+            top: 24px;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            display: flex;
+            justify-content: center;
+            pointer-events: none;
+        }
+
+        .nav.scrolled .nav__inner {
+            background: rgba(255, 255, 255, .8);
+            backdrop-filter: blur(32px);
+            box-shadow: 0 16px 48px rgba(0, 0, 0, .1);
+        }
+
+        .nav__inner {
+            pointer-events: auto;
+            max-width: calc(1100px - 10vw);
+            width: calc(100% - 10vw);
+            padding: 0 16px;
+            height: 64px;
+            background: rgba(255, 255, 255, .5);
+            backdrop-filter: blur(20px);
+            border-radius: 999px;
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 8px 32px rgba(0, 0, 0, .06);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 24px;
+            transition: all .3s var(--ease);
+        }
+
+        .nav__logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 18px;
+            font-weight: 700;
+            letter-spacing: -.02em;
+            flex-shrink: 0;
+        }
+
+        .nav__logo-mark {
+            width: 36px;
+            height: 36px;
+            background: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, .07);
+        }
+
+        .nav__links {
+            display: flex;
+            align-items: center;
+            gap: 36px;
+            list-style: none;
+        }
+
+        .nav__links a {
+            font-size: 15px;
+            font-weight: 500;
+            color: var(--t2);
+            transition: color .2s;
+        }
+
+        .nav__links a:hover {
+            color: var(--t1);
+        }
+
+        .btn-nav {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 10px 22px;
+            background: #000;
+            color: #fff;
+            font-size: 14px;
+            font-weight: 600;
+            border-radius: 999px;
+            transition: all .3s;
+        }
+
+        .btn-nav:hover {
+            transform: translateY(-2px);
+        }
+
+        .nav__hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            padding: 8px;
+            cursor: pointer;
+            border: none;
+            background: none;
+        }
+
+        .nav__hamburger span {
+            display: block;
+            width: 22px;
+            height: 2px;
+            background: var(--t1);
+            border-radius: 2px;
+        }
+
+        .nav__mobile {
+            display: flex;
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-10px) scale(.98);
+            transform-origin: top;
+            transition: all .4s var(--ease);
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            margin-top: 12px;
+            border-radius: 24px;
+            background: rgba(255, 255, 255, .97);
+            backdrop-filter: blur(32px);
+            border: 1px solid rgba(255, 255, 255, .6);
+            box-shadow: 0 24px 48px rgba(0, 0, 0, .1);
+            padding: 32px 24px;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .nav__mobile.open {
+            opacity: 1;
+            visibility: visible;
+            transform: translateY(0) scale(1);
+        }
+
+        .nav__mobile a {
+            font-size: 18px;
+            font-weight: 600;
+            padding: 8px 0;
+            border-bottom: 1px solid var(--brd);
+        }
+
+        .nav__mobile a:last-child {
+            border: none;
+        }
+
+        @media(max-width:900px) {
+
+            .nav__links,
+            .btn-nav--desktop {
+                display: none;
+            }
+
+            .nav__hamburger {
+                display: flex;
+            }
+        }
+
+        /* HERO */
+        .hero {
+            padding: 160px 0 80px;
+            background: var(--bg);
+            text-align: center;
+        }
+
+        .hero-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 12px;
+            background: rgba(34, 197, 94, .06);
+            border: 1px solid rgba(34, 197, 94, .2);
+            border-radius: 999px;
+            padding: 12px 24px;
+            margin-bottom: 32px;
+        }
+
+        .badge-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 0 4px rgba(34, 197, 94, .15);
+            animation: pulse 2s ease infinite;
+        }
+
+        @keyframes pulse {
+
+            0%,
+            100% {
+                box-shadow: 0 0 0 4px rgba(34, 197, 94, .12);
+            }
+
+            50% {
+                box-shadow: 0 0 0 8px rgba(34, 197, 94, .06);
+            }
+        }
+
+        .badge-text {
+            font-size: 15px;
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .hero h1 {
+            font-size: clamp(44px, 6vw, 88px);
+            font-weight: 800;
+            letter-spacing: -.05em;
+            color: var(--t1);
+            margin-bottom: 12px;
+            line-height: .95;
+        }
+
+        .hero__sub {
+            font-size: 17px;
+            color: var(--t2);
+        }
+
+        .hero__time {
+            margin-top: 8px;
+            font-size: 13px;
+            color: var(--t3);
+        }
+
+        /* METRIC CARDS */
+        .metrics {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 2px;
+            border: 1px solid var(--brd);
+            border-radius: 24px;
+            overflow: hidden;
+            margin-top: 56px;
+        }
+
+        @media(max-width:768px) {
+            .metrics {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        .metric {
+            padding: 32px 24px;
+            text-align: center;
+            background: #fff;
+            border-right: 1px solid var(--brd);
+        }
+
+        .metric:last-child {
+            border-right: none;
+        }
+
+        @media(max-width:768px) {
+            .metric:nth-child(2) {
+                border-right: none;
+            }
+
+            .metric:nth-child(n+3) {
+                border-top: 1px solid var(--brd);
+            }
+
+            .metric:nth-child(3) {
+                border-right: 1px solid var(--brd);
+            }
+        }
+
+        .metric-num {
+            font-family: var(--h);
+            font-size: clamp(28px, 4vw, 44px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+        }
+
+        .metric-num.green {
+            color: #16a34a;
+        }
+
+        .metric-label {
+            font-size: 13px;
+            color: var(--t2);
+            margin-top: 6px;
+        }
+
+        /* SECTION UTILS */
+        .stag {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 12px;
+            font-weight: 700;
+            letter-spacing: .1em;
+            text-transform: uppercase;
+            color: var(--t3);
+        }
+
+        .stag::before {
+            content: '';
+            width: 20px;
+            height: 2px;
+            background: var(--t3);
+        }
+
+        /* SERVICE LIST */
+        .services {
+            padding: 100px 0;
+        }
+
+        .svc-group {
+            margin-bottom: 56px;
+        }
+
+        .svc-group:last-child {
+            margin-bottom: 0;
+        }
+
+        .svc-group-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .svc-group-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+        }
+
+        .all-op {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 13px;
+            font-weight: 600;
+            color: #16a34a;
+        }
+
+        .all-op::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .svc-list {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+            border-radius: 20px;
+            overflow: hidden;
+            border: 1px solid var(--brd);
+        }
+
+        .svc-row {
+            display: grid;
+            grid-template-columns: 44px 1fr 2fr 90px 130px;
+            align-items: center;
+            gap: 16px;
+            padding: 18px 24px;
+            background: #fff;
+            transition: background .2s;
+        }
+
+        .svc-row:hover {
+            background: var(--s);
+        }
+
+        @media(max-width:768px) {
+            .svc-row {
+                grid-template-columns: 44px 1fr 100px;
+            }
+
+            .svc-desc,
+            .svc-uptime {
+                display: none;
+            }
+        }
+
+        .svc-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: 12px;
+            background: var(--s);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .svc-icon .material-symbols-outlined {
+            font-size: 20px;
+            color: var(--t2);
+        }
+
+        .svc-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .svc-desc {
+            font-size: 13px;
+            color: var(--t2);
+        }
+
+        .svc-uptime {
+            font-size: 13px;
+            font-weight: 700;
+            color: var(--t2);
+            text-align: right;
+        }
+
+        .status-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+            white-space: nowrap;
+            width: fit-content;
+            margin-left: auto;
+        }
+
+        .op {
+            background: rgba(34, 197, 94, .08);
+            color: #16a34a;
+        }
+
+        .op::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #22c55e;
+        }
+
+        .deg {
+            background: rgba(234, 179, 8, .08);
+            color: #ca8a04;
+        }
+
+        .deg::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #eab308;
+        }
+
+        .dn {
+            background: rgba(239, 68, 68, .08);
+            color: #dc2626;
+        }
+
+        .dn::before {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: #ef4444;
+        }
+
+        /* UPTIME BARS */
+        .bars {
+            padding: 0 0 100px;
+        }
+
+        .bars-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            margin-bottom: 24px;
+        }
+
+        .bar-group {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .bar-item {
+            background: var(--s);
+            border-radius: 16px;
+            padding: 20px 24px;
+        }
+
+        .bar-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .bar-name {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .bar-pct {
+            font-size: 13px;
+            font-weight: 700;
+            color: #16a34a;
+        }
+
+        .bar-track {
+            height: 6px;
+            background: var(--brd);
+            border-radius: 99px;
+            overflow: hidden;
+        }
+
+        .bar-fill {
+            height: 100%;
+            border-radius: 99px;
+            background: linear-gradient(90deg, #22c55e, #4ade80);
+            transition: width 1s var(--ease);
+        }
+
+        .bar-days {
+            display: flex;
+            gap: 3px;
+            margin-top: 10px;
+        }
+
+        .bar-day {
+            flex: 1;
+            height: 20px;
+            border-radius: 3px;
+            background: rgba(34, 197, 94, .2);
+            transition: all .2s;
+            cursor: default;
+        }
+
+        .bar-day:hover {
+            background: rgba(34, 197, 94, .45);
+        }
+
+        .bar-day.incident {
+            background: rgba(234, 179, 8, .35);
+        }
+
+        .bar-day.down {
+            background: rgba(239, 68, 68, .35);
+        }
+
+        .bar-legend {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-top: 6px;
+        }
+
+        .bar-legend-label {
+            font-size: 11px;
+            color: var(--t3);
+        }
+
+        /* INCIDENTS */
+        .incidents {
+            padding: 0 0 100px;
+        }
+
+        .inc-group-title {
+            font-size: 18px;
+            font-weight: 800;
+            letter-spacing: -.03em;
+            margin-bottom: 24px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .no-incidents {
+            background: var(--s);
+            border-radius: 20px;
+            padding: 40px;
+            text-align: center;
+            border: 1px solid var(--brd);
+        }
+
+        .no-inc-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+        }
+
+        .no-inc-title {
+            font-size: 18px;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .no-inc-sub {
+            font-size: 14px;
+            color: var(--t2);
+        }
+
+        .incident-card {
+            background: var(--s);
+            border-radius: 20px;
+            padding: 28px;
+            margin-bottom: 12px;
+            border-left: 3px solid #22c55e;
+            border: 1px solid var(--brd);
+            border-left: 3px solid #22c55e;
+        }
+
+        .inc-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 16px;
+            margin-bottom: 16px;
+            flex-wrap: wrap;
+        }
+
+        .inc-title {
+            font-size: 16px;
+            font-weight: 700;
+        }
+
+        .inc-date {
+            font-size: 13px;
+            color: var(--t2);
+            margin-top: 4px;
+        }
+
+        .inc-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 14px;
+            border-radius: 999px;
+            font-size: 12px;
+            font-weight: 700;
+        }
+
+        .inc-timeline {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .inc-update {
+            display: flex;
+            gap: 16px;
+        }
+
+        .inc-dot-col {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0;
+        }
+
+        .inc-dot {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: var(--brd);
+            margin-top: 4px;
+            flex-shrink: 0;
+        }
+
+        .inc-dot.resolved {
+            background: #22c55e;
+        }
+
+        .inc-dot.monitoring {
+            background: #3b82f6;
+        }
+
+        .inc-dot.identified {
+            background: #eab308;
+        }
+
+        .inc-dot.investigating {
+            background: #f97316;
+        }
+
+        .inc-line {
+            flex: 1;
+            width: 1px;
+            background: var(--brd);
+            margin-top: 4px;
+        }
+
+        .inc-content {
+            flex: 1;
+            padding-bottom: 4px;
+        }
+
+        .inc-time {
+            font-size: 12px;
+            color: var(--t3);
+            margin-bottom: 4px;
+        }
+
+        .inc-msg {
+            font-size: 14px;
+            color: var(--t2);
+            line-height: 1.6;
+        }
+
+        .inc-msg strong {
+            color: var(--t1);
+        }
+
+        /* CTA */
+        .cta {
+            padding: 0 0 100px;
+        }
+
+        .cta-inner {
+            background: var(--t1);
+            border-radius: 32px;
+            padding: 72px 48px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .cta-inner::before {
+            content: 'Status';
+            position: absolute;
+            bottom: -10%;
+            left: -2%;
+            font-family: var(--h);
+            font-size: clamp(80px, 14vw, 180px);
+            font-weight: 800;
+            letter-spacing: -.08em;
+            color: transparent;
+            -webkit-text-stroke: 1px rgba(255, 255, 255, .05);
+            pointer-events: none;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .cta-inner h2 {
+            font-size: clamp(28px, 4vw, 48px);
+            font-weight: 800;
+            letter-spacing: -.04em;
+            color: #fff;
+            margin-bottom: 12px;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-inner p {
+            font-size: 16px;
+            color: rgba(255, 255, 255, .45);
+            margin-bottom: 36px;
+            max-width: 400px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 1;
+        }
+
+        .cta-btns {
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+            position: relative;
+            z-index: 1;
+        }
+
+        .btn-w {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: #fff;
+            color: #000;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 700;
+            transition: all .3s;
+        }
+
+        .btn-w:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 24px rgba(255, 255, 255, .15);
+        }
+
+        .btn-gw {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            padding: 14px 28px;
+            background: transparent;
+            color: #fff;
+            border-radius: 999px;
+            font-size: 15px;
+            font-weight: 600;
+            border: 1px solid rgba(255, 255, 255, .2);
+            transition: all .3s;
+        }
+
+        .btn-gw:hover {
+            background: rgba(255, 255, 255, .08);
+        }
+
+        /* FOOTER */
+        .footer-wrapper {
+            background: var(--bg);
+            padding: 40px 40px 0;
+            overflow: hidden;
+        }
+
+        @media(max-width:768px) {
+            .footer-wrapper {
+                padding: 24px 16px 0;
+            }
+        }
+
+        .custom-footer {
+            background: #111;
+            color: #fff;
+            border-radius: 40px;
+            border-top-right-radius: 0;
+            border-bottom-left-radius: 0;
+            padding: 80px 80px 48px;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 80px;
+        }
+
+        @media(max-width:768px) {
+            .custom-footer {
+                padding: 40px 20px;
+                border-top-right-radius: 40px;
+                overflow: hidden;
+            }
+        }
+
+        .footer-pill-tr {
+            position: absolute;
+            top: 0;
+            right: 0;
+            background: var(--bg);
+            padding: 0 0 24px 24px;
+            border-bottom-left-radius: 40px;
+            display: flex;
+            z-index: 2;
+        }
+
+        @media(max-width:768px) {
+            .footer-pill-tr {
+                position: static;
+                padding: 0;
+                background: transparent;
+                margin-bottom: 32px;
+            }
+        }
+
+        .footer-socials {
+            display: flex;
+            gap: 12px;
+            background: var(--bg);
+        }
+
+        @media(max-width:768px) {
+            .footer-socials {
+                background: transparent;
+            }
+        }
+
+        .curve-tr-left,
+        .curve-tr-bottom {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        @media(max-width:768px) {
+
+            .curve-tr-left,
+            .curve-tr-bottom {
+                display: none;
+            }
+        }
+
+        .curve-tr-left {
+            top: 0;
+            left: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-tr-bottom {
+            right: 0;
+            bottom: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .footer-pill-bl {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            background: var(--bg);
+            padding: 24px 24px 0 0;
+            border-top-right-radius: 40px;
+            z-index: 2;
+        }
+
+        @media(max-width:1024px) {
+            .footer-pill-bl {
+                position: static;
+                margin-top: 40px;
+                padding: 0;
+                background: transparent;
+            }
+
+            .curve-bl-top,
+            .curve-bl-right {
+                display: none;
+            }
+        }
+
+        .curve-bl-top,
+        .curve-bl-right {
+            position: absolute;
+            width: 40px;
+            height: 40px;
+            background: #111;
+            z-index: 1;
+        }
+
+        .curve-bl-top {
+            left: 0;
+            top: -40px;
+            mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 0 0, transparent 40px, black 41px);
+        }
+
+        .curve-bl-right {
+            bottom: 0;
+            right: -40px;
+            mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+            -webkit-mask-image: radial-gradient(circle 40px at 100% 100%, transparent 40px, black 41px);
+        }
+
+        .si {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: #222;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-decoration: none;
+            transition: all .3s;
+        }
+
+        .si:hover {
+            transform: translateY(-4px);
+            background: #333;
+        }
+
+        .cp {
+            color: #666;
+            font-size: 14px;
+            border: 1px solid #eaeaea;
+            padding: 16px 24px;
+            border-radius: 99px;
+            display: inline-block;
+        }
+
+        .cfg {
+            display: grid;
+            grid-template-columns: 1fr 1.2fr;
+            gap: 60px;
+        }
+
+        @media(max-width:1024px) {
+            .cfg {
+                grid-template-columns: 1fr;
+                gap: 60px;
+            }
+        }
+
+        .cfl {
+            display: flex;
+            flex-direction: column;
+            gap: 40px;
+        }
+
+        .cft {
+            font-family: var(--h);
+            font-size: clamp(40px, 6vw, 72px);
+            font-weight: 500;
+            line-height: 1.05;
+            letter-spacing: -.04em;
+            color: #fff;
+        }
+
+        .cfig {
+            display: flex;
+            background: #1e1e1e;
+            border-radius: 99px;
+            padding: 6px;
+            align-items: center;
+            border: 1px solid rgba(255, 255, 255, .05);
+        }
+
+        .cfig .material-symbols-outlined {
+            padding-left: 16px;
+            color: #666;
+            font-size: 20px;
+        }
+
+        .cfinput {
+            flex: 1;
+            background: transparent;
+            border: none;
+            color: #fff;
+            padding: 12px 16px;
+            font-size: 15px;
+            outline: none;
+            font-family: var(--b);
+        }
+
+        .cfinput::placeholder {
+            color: #666;
+        }
+
+        .cfsub {
+            background: #fff;
+            color: #000;
+            border: none;
+            border-radius: 99px;
+            padding: 12px 24px;
+            font-size: 15px;
+            font-weight: 600;
+            cursor: pointer;
+            font-family: var(--b);
+        }
+
+        .cfr {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
+            padding-top: 16px;
+        }
+
+        @media(max-width:768px) {
+            .cfr {
+                grid-template-columns: 1fr 1fr;
+                gap: 32px;
+            }
+        }
+
+        @media(max-width:480px) {
+            .cfr {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .cfct {
+            font-size: 16px;
+            color: #fff;
+            font-weight: 500;
+            margin-bottom: 20px;
+        }
+
+        .cfli {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .cfli li {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .cfli li::before {
+            content: '';
+            width: 4px;
+            height: 4px;
+            border-radius: 50%;
+            background: #ccc;
+        }
+
+        .cfli li a {
+            color: #ccc;
+            font-size: 15px;
+            transition: color .2s;
+        }
+
+        .cfli li a:hover {
+            color: #fff;
+        }
+
+        .cfb {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-left: 360px;
+            border-top: 1px solid rgba(255, 255, 255, .06);
+            padding-top: 40px;
+        }
+
+        @media(max-width:1024px) {
+            .cfb {
+                flex-direction: column;
+                align-items: flex-start;
+                padding-left: 0;
+                gap: 24px;
+            }
+        }
+
+        .cfbrand {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .cfbrandl {
+            font-family: var(--h);
+            font-size: 24px;
+            font-weight: 700;
+            color: #fff;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .cfbrandd {
+            font-size: 14px;
+            color: #999;
+            max-width: 260px;
+            line-height: 1.5;
+        }
+
+        .cfleg {
+            display: flex;
+            gap: 20px;
+        }
+
+        .cfleg a {
+            color: #999;
+            font-size: 14px;
+            transition: color .2s;
+        }
+
+        .cfleg a:hover {
+            color: #fff;
+        }
+
+        [data-reveal] {
+            opacity: 0;
+            transform: translateY(24px);
+            transition: opacity .6s var(--ease), transform .6s var(--ease);
+        }
+
+        [data-reveal].revealed {
+            opacity: 1;
+            transform: none;
+        }
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <nav class="nav" id="nav">
+        <div class="nav__inner">
+            <a href="index.html" class="nav__logo">
+                <div class="nav__logo-mark"><svg width="26" height="26" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M6 4V20" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M6 4C12 4 17 6 17 10C17 14 12 16 6 16" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/>
+    <rect x="10" y="8.5" width="4" height="3" fill="currentColor" fill-opacity="0.9"/>
+</svg></div><span style="font-family: 'Space Grotesk', sans-serif; font-weight: 700; letter-spacing: -0.03em;">ThinkPixel</span>
+            </a>
+            <ul class="nav__links">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="services.html">Services</a></li>
+                <li><a href="about.html">About</a></li>
+                <li><a href="contact.html">Contact</a></li>
+            </ul>
+            <div style="display:flex;align-items:center;gap:8px;"><a href="contact.html"
+                    class="btn-nav btn-nav--desktop">Hire Us</a><button class="nav__hamburger" id="hamburger"
+                    aria-label="Menu" aria-expanded="false"><span></span><span></span><span></span></button></div>
+            <div class="nav__mobile" id="mobileMenu"><a href="index.html">Home</a><a href="services.html">Services</a><a
+                    href="about.html">About</a><a href="contact.html">Contact</a><a href="contact.html"
+                    class="btn-nav">Hire Us</a></div>
+        </div>
+    </nav>
+
+    <!-- HERO -->
+    <section class="hero">
+        <div class="container">
+            <div data-reveal>
+                <div class="hero-badge">
+                    <div class="badge-dot"></div>
+                    <div class="badge-text">All Systems Operational</div>
+                </div>
+                <h1>System Status</h1>
+                <p class="hero__sub">Real-time operational status of all Think Pixel services and infrastructure.</p>
+                <p class="hero__time" id="lastUpdated"></p>
+            </div>
+            <div class="metrics" data-reveal>
+                <div class="metric">
+                    <div class="metric-num green">99.98%</div>
+                    <div class="metric-label">30-day uptime</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-num">0</div>
+                    <div class="metric-label">Active incidents</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-num">1</div>
+                    <div class="metric-label">Resolved this month</div>
+                </div>
+                <div class="metric">
+                    <div class="metric-num" style="font-size:clamp(22px,3vw,36px);">&lt;120ms</div>
+                    <div class="metric-label">Avg. API response</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SERVICE STATUS -->
+    <section class="services">
+        <div class="container">
+            <div class="svc-group" data-reveal>
+                <div class="svc-group-header">
+                    <div class="svc-group-title">Core Services</div>
+                    <div class="all-op">All Operational</div>
+                </div>
+                <div class="svc-list">
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">language</span></div>
+                        <div class="svc-name">Client Website Hosting</div>
+                        <div class="svc-desc">All live client projects and domains</div>
+                        <div class="svc-uptime">99.99%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">api</span></div>
+                        <div class="svc-name">API Gateway</div>
+                        <div class="svc-desc">Core API layer for integrations</div>
+                        <div class="svc-uptime">99.97%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">cloud</span></div>
+                        <div class="svc-name">CDN & Asset Delivery</div>
+                        <div class="svc-desc">Image, video and file delivery network</div>
+                        <div class="svc-uptime">100%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">storage</span></div>
+                        <div class="svc-name">Database Services</div>
+                        <div class="svc-desc">PostgreSQL and object storage</div>
+                        <div class="svc-uptime">99.99%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                </div>
+            </div>
+            <div class="svc-group" data-reveal>
+                <div class="svc-group-header">
+                    <div class="svc-group-title">Client Tools</div>
+                    <div class="all-op">All Operational</div>
+                </div>
+                <div class="svc-list">
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">dashboard</span></div>
+                        <div class="svc-name">Client Portal</div>
+                        <div class="svc-desc">Project dashboard and file access</div>
+                        <div class="svc-uptime">99.96%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">chat_bubble</span></div>
+                        <div class="svc-name">Live Chat Support</div>
+                        <div class="svc-desc">Real-time client communication</div>
+                        <div class="svc-uptime">99.94%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">mail</span></div>
+                        <div class="svc-name">Email Notifications</div>
+                        <div class="svc-desc">Transactional and project emails</div>
+                        <div class="svc-uptime">99.91%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                    <div class="svc-row">
+                        <div class="svc-icon"><span class="material-symbols-outlined">payments</span></div>
+                        <div class="svc-name">Billing & Invoicing</div>
+                        <div class="svc-desc">Stripe payment processing</div>
+                        <div class="svc-uptime">99.99%</div>
+                        <div class="status-pill op">Operational</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 30-DAY BARS -->
+    <section class="bars">
+        <div class="container">
+            <div class="bars-title" data-reveal>30-Day Uptime History</div>
+            <div class="bar-group" id="barsGroup" data-reveal></div>
+        </div>
+    </section>
+
+    <!-- INCIDENTS -->
+    <section class="incidents">
+        <div class="container">
+            <div class="inc-group-title" data-reveal><span>Recent Incidents</span><span
+                    style="font-size:13px;font-weight:500;color:var(--t2);">No active incidents</span></div>
+            <div data-reveal>
+                <div class="no-incidents" style="margin-bottom:24px;">
+                    <div class="no-inc-icon">✅</div>
+                    <div class="no-inc-title">No active incidents</div>
+                    <div class="no-inc-sub">Everything is running smoothly right now.</div>
+                </div>
+                <div class="incident-card">
+                    <div class="inc-header">
+                        <div>
+                            <div class="inc-title">Email notification delays — Transactional emails</div>
+                            <div class="inc-date">Resolved · March 7, 2026</div>
+                        </div>
+                        <div class="inc-badge op">Resolved</div>
+                    </div>
+                    <div class="inc-timeline">
+                        <div class="inc-update">
+                            <div class="inc-dot-col">
+                                <div class="inc-dot resolved"></div>
+                                <div class="inc-line"></div>
+                            </div>
+                            <div class="inc-content">
+                                <div class="inc-time">14:32 IST</div>
+                                <div class="inc-msg"><strong>Resolved</strong> — All email deliveries returned to
+                                    normal. Root cause: brief upstream SMTP relay issue. Total impact: ~18 minutes.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="inc-update">
+                            <div class="inc-dot-col">
+                                <div class="inc-dot monitoring"></div>
+                                <div class="inc-line"></div>
+                            </div>
+                            <div class="inc-content">
+                                <div class="inc-time">14:22 IST</div>
+                                <div class="inc-msg"><strong>Monitoring</strong> — Fix deployed. Observing delivery
+                                    rates. Queue clearing rapidly.</div>
+                            </div>
+                        </div>
+                        <div class="inc-update">
+                            <div class="inc-dot-col">
+                                <div class="inc-dot identified"></div>
+                                <div class="inc-line"></div>
+                            </div>
+                            <div class="inc-content">
+                                <div class="inc-time">14:14 IST</div>
+                                <div class="inc-msg"><strong>Identified</strong> — Upstream SMTP relay experiencing
+                                    elevated latency. Failing over to secondary relay.</div>
+                            </div>
+                        </div>
+                        <div class="inc-update">
+                            <div class="inc-dot-col">
+                                <div class="inc-dot investigating"></div>
+                            </div>
+                            <div class="inc-content">
+                                <div class="inc-time">14:09 IST</div>
+                                <div class="inc-msg"><strong>Investigating</strong> — Reports of delayed transactional
+                                    email notifications under investigation.</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="cta">
+        <div class="container">
+            <div class="cta-inner" data-reveal>
+                <h2>Still Experiencing Issues?</h2>
+                <p>Our support team is online and ready to help. Report an incident or contact us directly.</p>
+                <div class="cta-btns"><a href="support-client.html" class="btn-w">Contact Support <span
+                            class="material-symbols-outlined" style="font-size:18px;">chat_bubble</span></a><a
+                        href="support-help.html" class="btn-gw">Help Center</a></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <div class="footer-wrapper">
+        <footer class="custom-footer">
+            <div class="footer-pill-tr">
+                <div class="footer-socials"><a href="#" class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">language</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">share</span></a><a href="#"
+                        class="si"><span class="material-symbols-outlined"
+                            style="font-size:20px;">alternate_email</span></a><a href="#" class="si"><span
+                            class="material-symbols-outlined" style="font-size:20px;">photo_camera</span></a></div>
+                <div class="curve-tr-left"></div>
+                <div class="curve-tr-bottom"></div>
+            </div>
+            <div class="cfg">
+                <div class="cfl">
+                    <div>
+                        <p style="font-size:22px;color:#ccc;font-weight:400;">Got a project? Need an Unfair Advantage?
+                        </p>
+                        <h2 class="cft">Crafting Since 2026</h2>
+                    </div>
+                    <div style="display:flex;flex-direction:column;gap:16px;max-width:420px;">
+                        <h4 style="font-size:20px;font-weight:500;color:#fff;">Subscribe to our newsletter</h4>
+                        <p style="font-size:15px;color:#999;">Stay updated with the latest in design.</p>
+                        <form class="cfig" onsubmit="event.preventDefault();"><span
+                                class="material-symbols-outlined">mail</span><input type="email" class="cfinput"
+                                placeholder="enter your email" required><button type="submit"
+                                class="cfsub">Subscribe</button></form>
+                    </div>
+                </div>
+                <div class="cfr">
+                    <div>
+                        <h4 class="cfct">Company</h4>
+                        <ul class="cfli">
+                            <li><a href="about.html">Who we are</a></li>
+                            <li><a href="services.html">Our services</a></li>
+                            <li><a href="contact.html">Contact us</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Services</h4>
+                        <ul class="cfli">
+                            <li><a href="service-web-design.html">Web Design</a></li>
+                            <li><a href="service-mobile-app.html">Mobile App</a></li>
+                            <li><a href="service-ai-product.html">AI Product</a></li>
+                            <li><a href="service-uiux.html">UI/UX Design</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <h4 class="cfct">Support</h4>
+                        <ul class="cfli">
+                            <li><a href="support-client.html">Client support</a></li>
+                            <li><a href="support-help.html">Help center</a></li>
+                            <li><a href="support-feedback.html">Feedback</a></li>
+                            <li><a href="support-status.html">System status</a></li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="cfb">
+                <div class="cfbrand">
+                    <div class="cfbrandl"><span class="material-symbols-outlined"
+                            style="font-variation-settings:'FILL' 1;font-size:24px;">api</span>Think Pixel</div>
+                    <div class="cfbrandd">Gearing your company through an innovative digital strategy.</div>
+                </div>
+                <div class="cfleg"><a href="#">Privacy</a><a href="#">Terms</a><a href="#">Copyright</a></div>
+            </div>
+            <div class="footer-pill-bl">
+                <div class="cp">© 2026 ThinkPixel is Proudly Powered by the Web</div>
+                <div class="curve-bl-top"></div>
+                <div class="curve-bl-right"></div>
+            </div>
+        </footer>
+    </div>
+
+    <script>
+        const nav = document.getElementById('nav');
+        window.addEventListener('scroll', () => nav.classList.toggle('scrolled', scrollY > 40), { passive: true });
+        const hb = document.getElementById('hamburger'), mm = document.getElementById('mobileMenu');
+        hb.addEventListener('click', () => { const o = mm.classList.toggle('open'); hb.setAttribute('aria-expanded', o); });
+        mm.querySelectorAll('a').forEach(a => a.addEventListener('click', () => mm.classList.remove('open')));
+
+        document.getElementById('lastUpdated').textContent = 'Last updated: ' + new Date().toLocaleString('en-IN', { dateStyle: 'medium', timeStyle: 'short' });
+
+        const services = [
+            { name: 'Website Hosting', pct: 99.99, incidents: [6] },
+            { name: 'API Gateway', pct: 99.97, incidents: [14] },
+            { name: 'CDN & Assets', pct: 100, incidents: [] },
+            { name: 'Database', pct: 99.99, incidents: [] },
+        ];
+        const bg = document.getElementById('barsGroup');
+        services.forEach(s => {
+            const days = Array.from({ length: 30 }, (_, i) => s.incidents.includes(i + 1) ? 'incident' : 'ok');
+            const el = document.createElement('div');
+            el.className = 'bar-item';
+            el.innerHTML = `<div class="bar-meta"><span class="bar-name">${s.name}</span><span class="bar-pct">${s.pct}% uptime</span></div><div class="bar-track"><div class="bar-fill" style="width:0%" data-target="${s.pct}"></div></div><div class="bar-days">${days.map((d, i) => `<div class="bar-day${d === 'incident' ? ' incident' : ''}" title="Day ${i + 1}"></div>`).join('')}</div><div class="bar-legend"><span class="bar-legend-label">30 days ago</span><span class="bar-legend-label">Today</span></div>`;
+            bg.appendChild(el);
+        });
+        // Animate bar fills on scroll
+        const barObs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.querySelectorAll('.bar-fill').forEach(f => { f.style.width = f.dataset.target + '%'; }); barObs.unobserve(e.target); } }); }, { threshold: .3 });
+        bg.querySelectorAll('.bar-item').forEach(item => barObs.observe(item));
+
+        const obs = new IntersectionObserver(entries => { entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('revealed'); obs.unobserve(e.target); } }); }, { threshold: .1 });
+        document.querySelectorAll('[data-reveal]').forEach(el => obs.observe(el));
+    </script>
+</body>
+
+</html>
